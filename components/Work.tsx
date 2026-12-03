@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
 import SectionHead from "@/components/SectionHead";
 import { projects, type Project } from "@/data/projects";
 import { projectId } from "@/lib/slug";
@@ -15,6 +20,25 @@ function Entry({ p, lead }: { p: Project; lead: boolean }) {
     ...(p.decisions?.length ? (["tradeoffs"] as View[]) : []),
   ];
   const [view, setView] = useState<View>("product");
+  const lesson = useRef<HTMLParagraphElement>(null);
+
+  useGSAP(() => {
+    if (!lead || !lesson.current) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      ScrollTrigger.create({
+        trigger: lesson.current,
+        start: "top 78%",
+        once: true,
+        onEnter: () => lesson.current?.querySelector(".lesson-mark")?.classList.add("is-marked"),
+      });
+    });
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      lesson.current?.querySelector(".lesson-mark")?.classList.add("is-marked");
+    });
+    return () => mm.revert();
+  }, [lead]);
+
   const labels: Record<View, string> = {
     product: "What it does",
     architecture: "How it is built",
@@ -119,8 +143,11 @@ function Entry({ p, lead }: { p: Project; lead: boolean }) {
             </motion.div>
           </AnimatePresence>
 
-          <p className="mt-8 max-w-[52ch] border-t border-stone pt-5 font-display text-lead font-bold leading-snug tracking-tight">
-            {p.lesson}
+          <p
+            ref={lesson}
+            className="mt-8 max-w-[52ch] border-t border-stone pt-5 font-display text-lead font-bold leading-snug tracking-tight"
+          >
+            {lead ? <span className="mark-text lesson-mark">{p.lesson}</span> : p.lesson}
           </p>
         </div>
       </div>

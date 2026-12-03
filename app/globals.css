@@ -255,3 +255,22 @@ a.underline-grow:hover {
     display: none !important;
   }
 }
+
+/* The credentials bar sits on the dark panel, so a marked fact flips to ink
+   the moment the marker passes under it, and stays legible. */
+.fact-mark {
+  background-position: 0 50%;
+  background-size: 0 1.55em;
+  padding: 0 0.22em;
+  margin-left: -0.22em;
+  transition: background-size 0.45s var(--out), color 0.25s linear 0.14s;
+}
+.fact-mark.is-marked {
+  background-size: 100% 1.55em;
+  color: var(--ink);
+}
+
+/* One scroll-driven mark: the flagship's takeaway, drawn as it is read. */
+.lesson-mark {
+  background-position: 0 84%;
+}

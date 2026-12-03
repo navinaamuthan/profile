@@ -63,12 +63,19 @@ export default function RoleFit() {
             </p>
 
             <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-              {lane.proof.map((p) => (
+              {lane.proof.map((p, i) => (
                 <div key={p.line}>
                   <dt className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-bold leading-none tracking-tight">
                     {p.stat}
+                    <motion.span
+                      aria-hidden
+                      className="mt-2 block h-[6px] origin-left bg-mark"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.55, delay: 0.12 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                    />
                   </dt>
-                  <dd className="mt-3 text-small leading-relaxed text-slate">
+                  <dd className="mt-3.5 text-small leading-relaxed text-slate">
                     {p.line}
                     <span className="ident mt-2 block">{p.source}</span>
                   </dd>

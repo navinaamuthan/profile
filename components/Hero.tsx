@@ -6,11 +6,12 @@ import { useGSAP } from "@gsap/react";
 import RiskConsole from "@/components/RiskConsole";
 import { personal } from "@/data/personal";
 
-const facts = [
-  "MSc Computer Science, Trinity College Dublin, Distinction",
-  "Dublin based",
-  "Available immediately",
-  personal.workAuth.replace(/\.$/, ""),
+/** The four facts a Dublin recruiter checks first. Marked word is the operative one. */
+const facts: { lead: string; mark: string }[] = [
+  { lead: "MSc Computer Science, Trinity College Dublin", mark: "Distinction" },
+  { lead: "Based in", mark: "Dublin" },
+  { lead: "Start date", mark: "Available immediately" },
+  { lead: "Valid visa", mark: "No sponsorship required" },
 ];
 
 export default function Hero() {
@@ -27,10 +28,17 @@ export default function Hero() {
           .add(() => document.querySelector(".hero-mark")?.classList.add("is-marked"), 0.55)
           .from(".hero-meta", { opacity: 0, y: 12, duration: 0.7 }, 0.72)
           .from(".hero-cta > *", { opacity: 0, y: 10, duration: 0.6, stagger: 0.07 }, 0.86)
-          .from(".hero-console", { opacity: 0, y: 24, duration: 0.9 }, 0.4);
+          .from(".hero-console", { opacity: 0, y: 24, duration: 0.9 }, 0.4)
+          .from(".hero-facts", { opacity: 0, y: 16, duration: 0.7 }, 0.95)
+          .add(() => {
+            document
+              .querySelectorAll<HTMLElement>(".fact-mark")
+              .forEach((el, i) => setTimeout(() => el.classList.add("is-marked"), i * 110));
+          }, 1.15);
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         document.querySelector(".hero-mark")?.classList.add("is-marked");
+        document.querySelectorAll(".fact-mark").forEach((el) => el.classList.add("is-marked"));
       });
       return () => mm.revert();
     },
@@ -80,19 +88,28 @@ export default function Hero() {
               </button>
             </div>
 
-            <ul className="hero-meta mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-stone pt-5">
-              {facts.map((f) => (
-                <li key={f} className="text-small text-slate">
-                  {f}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="hero-console lg:pt-2">
             <RiskConsole />
           </div>
         </div>
+
+        <ul className="hero-facts mt-12 grid border border-ink bg-panel sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map((f, i) => (
+            <li
+              key={f.mark}
+              className="border-b border-paper/15 px-5 pb-6 pt-5 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
+            >
+              <p className="text-micro text-paper/50">{f.lead}</p>
+              <p className="mt-2 font-display text-[1.1rem] font-bold leading-[1.45] text-paper">
+                <span className="fact-mark mark-text" style={{ ["--d" as string]: `${i * 90}ms` }}>
+                  {f.mark}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
