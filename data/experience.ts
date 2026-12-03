@@ -3,6 +3,9 @@ export type Experience = {
   role: string;
   period: string;
   location?: string;
+  /** Decimal years, for the career chart. 2024.5 is mid 2024. */
+  span?: [number, number];
+  lane?: "product" | "enterprise" | "consulting" | "research";
   /** Up to three headline numbers shown on the collapsed row. */
   kpis?: string[];
   summary: string;
@@ -15,6 +18,7 @@ export const experience: Experience[] = [
     company: "RetailCache (via ISCG)",
     role: "Project Lead",
     period: "Oct 2026 to Present",
+    span: [2026.75, 2027.0], lane: "consulting",
     location: "Dublin",
     kpis: ["3 workstreams", "Fraud analytics", "Client-facing"],
     summary:
@@ -32,6 +36,7 @@ export const experience: Experience[] = [
     company: "pS-Eau (LEWAP / UNESCO)",
     role: "Project Lead",
     period: "Feb 2026 to Apr 2026",
+    span: [2026.08, 2026.3], lane: "consulting",
     location: "Dublin · remote with Lebanon",
     kpis: ["Scope 3 → 5 deliverables","Team of 5"],
     summary:
@@ -48,6 +53,7 @@ export const experience: Experience[] = [
     company: "e2open",
     role: "Product Engineer (Implementation), Planning Suite",
     period: "Sep 2024 to Jun 2025",
+    span: [2024.67, 2025.45], lane: "enterprise",
     location: "Bangalore",
     kpis: ["80% ML efficiency","25% faster delivery","120+ countries"],
     summary:
@@ -72,6 +78,7 @@ export const experience: Experience[] = [
     company: "White House India",
     role: "Business Analyst",
     period: "Jan 2024 to Aug 2024",
+    span: [2024.0, 2024.6], lane: "enterprise",
     location: "Chennai",
     kpis: ["Production & inventory analytics"],
     summary:
@@ -89,6 +96,7 @@ export const experience: Experience[] = [
     company: "iQube Innovation Center",
     role: "Product Manager, AI/ML Team",
     period: "Feb 2021 to Dec 2023",
+    span: [2021.08, 2023.95], lane: "product",
     location: "Coimbatore",
     kpis: ["10,000+ users","€110K revenue","CSAT 3.2 → 4.6"],
     summary:
@@ -105,6 +113,7 @@ export const experience: Experience[] = [
     company: "Indian Institute of Technology Madras",
     role: "Summer Research Intern",
     period: "May 2023 to Jul 2023",
+    span: [2023.33, 2023.55], lane: "research",
     location: "Chennai",
     kpis: ["92% accuracy"],
     summary:
@@ -119,6 +128,7 @@ export const experience: Experience[] = [
     company: "Samsung R&D Institute India",
     role: "Generative AI and Data, Research Intern",
     period: "Nov 2022 to Apr 2023",
+    span: [2022.83, 2023.3], lane: "research",
     kpis: ["65% faster algorithm"],
     summary:
       "Combined LLM engineering with systems-level optimisation inside Samsung's research infrastructure.",
@@ -133,6 +143,7 @@ export const experience: Experience[] = [
     company: "Omdena",
     role: "ML Engineer",
     period: "Nov 2022 to Mar 2023",
+    span: [2022.83, 2023.2], lane: "research",
     location: "Remote",
     kpis: ["15% lower latency","+10% accuracy"],
     summary:

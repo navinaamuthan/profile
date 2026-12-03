@@ -9,8 +9,7 @@ export default function ConsoleSection() {
             Classify a system against the EU AI Act
           </h2>
           <p className="max-w-read text-base text-slate lg:pt-2">
-            Most people talk about AI governance. This is a working piece of it. Pick a system and it
-            returns the tier, the article that governs it, and what you would owe the regulator.
+            Most people talk about AI governance. This is a working piece of it.
           </p>
         </div>
 

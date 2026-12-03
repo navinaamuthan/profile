@@ -20,8 +20,7 @@ export default function FieldNotes() {
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
           <h2 className="text-[clamp(2.1rem,5vw,4rem)]">Field notes</h2>
           <p className="max-w-read text-base text-slate">
-            Longer arguments about governing AI in practice, written so the reasoning can be checked rather
-            than taken on trust.
+            Longer arguments about governing AI in practice.
           </p>
         </div>
 

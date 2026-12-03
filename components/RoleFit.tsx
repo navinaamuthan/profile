@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { roleLanes } from "@/data/roles";
 import { personal } from "@/data/personal";
+import StatViz from "@/components/StatViz";
 
 export default function RoleFit() {
   const [active, setActive] = useState(roleLanes[0].id);
@@ -15,7 +16,7 @@ export default function RoleFit() {
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
           <h2 className="text-[clamp(2.1rem,5vw,4rem)]">What are you hiring for?</h2>
           <p className="max-w-read text-base text-slate">
-            Four lanes, same person. Pick one and the page answers with the three facts that decide it.
+            Four lanes, same person. Pick one for the three facts that decide it.
           </p>
         </div>
 
@@ -67,15 +68,9 @@ export default function RoleFit() {
                 <div key={p.line}>
                   <dt className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-bold leading-none tracking-tight">
                     {p.stat}
-                    <motion.span
-                      aria-hidden
-                      className="mt-2 block h-[6px] origin-left bg-mark"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.55, delay: 0.12 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-                    />
                   </dt>
-                  <dd className="mt-3.5 text-small leading-relaxed text-slate">
+                  {p.viz ? <StatViz viz={p.viz} delay={i * 0.08} /> : null}
+                  <dd className="mt-4 text-small leading-relaxed text-slate">
                     {p.line}
                     <span className="ident mt-2 block">{p.source}</span>
                   </dd>

@@ -13,7 +13,7 @@ export default function Ledger() {
       <div className="mx-auto max-w-page">
         <SectionHead
           title="The record"
-          standfirst="Competitions, elected roles and certifications, with the outcome stated plainly rather than dressed up."
+          standfirst="Outcomes, stated plainly."
         />
 
         <table className="mt-12 w-full border-t border-ink text-left">

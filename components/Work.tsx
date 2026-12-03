@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 import SectionHead from "@/components/SectionHead";
 import { projects, type Project } from "@/data/projects";
 import { projectId } from "@/lib/slug";
+import { schematics } from "@/components/schematics";
 
 type View = "product" | "architecture" | "tradeoffs";
 
@@ -20,6 +21,7 @@ function Entry({ p, lead }: { p: Project; lead: boolean }) {
     ...(p.decisions?.length ? (["tradeoffs"] as View[]) : []),
   ];
   const [view, setView] = useState<View>("product");
+  const Schematic = schematics[p.name];
   const lesson = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
@@ -117,8 +119,13 @@ function Entry({ p, lead }: { p: Project; lead: boolean }) {
               )}
 
               {view === "architecture" && (
-                <div className="max-w-[70ch]">
-                  <p className="text-base text-slate">{p.architecture}</p>
+                <div>
+                  {Schematic ? (
+                    <div className="mb-6 border border-stone bg-sheet p-4 sm:p-6">
+                      <Schematic />
+                    </div>
+                  ) : null}
+                  <p className="max-w-[70ch] text-base text-slate">{p.architecture}</p>
                   <ul className="mt-6 flex flex-wrap gap-x-1 gap-y-2">
                     {p.tech.map((t, i) => (
                       <li key={t} className="text-small">
@@ -164,7 +171,7 @@ export default function Work() {
       <div className="mx-auto max-w-page">
         <SectionHead
           title="Under the hood"
-          standfirst="Four builds, opened up. Switch between what each one does, how it is put together, and the trade-off I took to get it shipped."
+          standfirst="Four builds, opened up. Diagrams, not adjectives."
         />
 
         <div className="mt-12 border-t border-ink">

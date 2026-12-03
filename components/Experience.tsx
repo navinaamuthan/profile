@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import SectionHead from "@/components/SectionHead";
 import { experience } from "@/data/experience";
+import CareerChart from "@/components/CareerChart";
 
 export default function Experience() {
   const [open, setOpen] = useState<string | null>(`${experience[0].role}-${experience[0].company}`);
@@ -12,8 +13,19 @@ export default function Experience() {
     <section id="experience" className="px-5 py-16 md:px-8 lg:py-20">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="Five years of shipping, with the numbers attached"
-          standfirst="Product, enterprise delivery, consulting and research across Chennai, Coimbatore, Bangalore and Dublin. Open a role for the detail."
+          title="Five years, four lanes, two degrees"
+          standfirst="Chennai to Dublin. The chart is the whole thing at a glance."
+        />
+
+        <CareerChart
+          activeId={open}
+          onPick={(id) => {
+            setOpen((cur) => (cur === id ? null : id));
+            document.getElementById(`row-${id.replace(/[^a-zA-Z0-9]+/g, "-")}`)?.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }}
         />
 
         <ol className="mt-12 border-t border-ink">
@@ -21,7 +33,7 @@ export default function Experience() {
             const id = `${e.role}-${e.company}`;
             const isOpen = open === id;
             return (
-              <li key={id} className="row">
+              <li key={id} id={`row-${id.replace(/[^a-zA-Z0-9]+/g, "-")}`} className="row scroll-mt-28">
                 <h3>
                   <button
                     type="button"

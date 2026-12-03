@@ -9,7 +9,7 @@ export default function Craft() {
       <div className="mx-auto max-w-page">
         <SectionHead
           title="How I think about building this stuff"
-          standfirst="Six rules I did not get from a book. Each one cost me something on a specific project, named underneath it."
+          standfirst="Six rules. Each one cost me something, on the project named beside it."
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-16">
