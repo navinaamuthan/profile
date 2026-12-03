@@ -23,8 +23,8 @@ export default function CommandPalette() {
 
   const actions: Action[] = useMemo(() => {
     const nav: Action[] = [
-      ["Risk console", "#top"],
       ["What I fit", "#fit"],
+      ["Risk console", "#console"],
       ["Experience", "#experience"],
       ["Toolkit", "#toolkit"],
       ["Work", "#work"],

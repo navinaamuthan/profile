@@ -274,3 +274,23 @@ a.underline-grow:hover {
 .lesson-mark {
   background-position: 0 84%;
 }
+
+/* An experience row marks itself as you point at it. */
+.exp-row {
+  position: relative;
+}
+.exp-row::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  background: var(--mark);
+  transform: translateY(-50%);
+  transition: height 0.3s var(--out);
+}
+.exp-row:hover::before,
+.exp-row[aria-expanded="true"]::before {
+  height: 62%;
+}

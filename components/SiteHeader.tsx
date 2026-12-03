@@ -5,6 +5,7 @@ import { personal } from "@/data/personal";
 
 const links = [
   ["What I fit", "#fit"],
+  ["Risk console", "#console"],
   ["Experience", "#experience"],
   ["Work", "#work"],
   ["Field notes", "#notes"],

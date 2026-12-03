@@ -25,7 +25,7 @@ export default function Experience() {
                 <h3>
                   <button
                     type="button"
-                    className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-2 py-6 text-left md:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,16rem)_auto]"
+                    className="exp-row group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-2 py-6 text-left md:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,16rem)_auto]"
                     aria-expanded={isOpen}
                     onClick={() => setOpen(isOpen ? null : id)}
                   >

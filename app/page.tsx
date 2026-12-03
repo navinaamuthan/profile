@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import RoleFit from "@/components/RoleFit";
+import ConsoleSection from "@/components/ConsoleSection";
 import Experience from "@/components/Experience";
 import Toolkit from "@/components/Toolkit";
 import Work from "@/components/Work";
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <RoleFit />
+        <ConsoleSection />
         <Experience />
         <Toolkit />
         <Work />
