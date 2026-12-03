@@ -1,12 +1,38 @@
 # Navina Ganapathy Amuthan - Personal Site
 
-Personal site. Next.js 14 (App Router), TypeScript, TailwindCSS, statically rendered.
+Next.js 14 (App Router), TypeScript, Tailwind, Motion and GSAP. Statically rendered.
 
-Design: "Chennai marigold meets Liffey blue". Fraunces (display serif), Inter (body), JetBrains Mono (metadata), self-hosted via @fontsource so builds need no Google Fonts fetch. Tokens live in `tailwind.config.ts` and the top of `app/globals.css`.
+## Design system: "Marked Up"
 
-Page order: Hero · Role fit ("What are you hiring for?") · Receipts · Experience · Selected work · How I work + first 90 days · Chennai to Dublin · Toolkit · Recognition · Writing · Contact, plus the floating Ask Navi widget.
+The site is built as an auditor's marked-up document: every claim carries its receipt,
+and the one signal colour is a highlighter mark. Yellow is never decoration. It means
+exactly three things: this is the claim (hero), this is selected (console, palette),
+this was won outright (the record). Nothing else may be yellow.
 
-The previous, more animated version of the site lives on the `old-ui` branch.
+Tokens live in `tailwind.config.ts` and the top of `app/globals.css`.
+
+- Paper `#FAFAF8`, sheet `#FFFFFF`, ink `#000000`, slate `#5B6168`, stone `#E4E3DD`,
+  mark `#FFE24A`, panel `#101010`
+- Bricolage Grotesque (display), IBM Plex Sans (text), IBM Plex Mono (identifiers only:
+  article numbers, dates, record ids, never decoration). All self-hosted via @fontsource,
+  so a build never reaches out to Google Fonts.
+
+House rules, kept deliberately, because breaking them is what makes a page look generated:
+no ALL-CAPS eyebrow labels, no meta strings joined with middle dots, no arrows appended to
+button text, no section numbering (nothing on the page is a sequence), no single word in a
+headline tinted a different colour, and no identical rounded cards in a three-column grid.
+
+## Page order
+
+Hero and risk console, What are you hiring for, Experience, Toolkit, Under the hood,
+How I think, Field notes, The record, Contact and colophon. Command palette on Cmd/Ctrl K.
+
+## Motion
+
+One orchestrated page-load sequence in the hero (GSAP, `useGSAP`, cleaned up via
+`gsap.matchMedia`), and everything else is a response to something the visitor did:
+console classification, tab changes, row expansion, palette. `prefers-reduced-motion`
+turns all of it off and marks the highlighter in immediately.
 
 ## Run locally
 
@@ -25,17 +51,16 @@ All content lives in `/data`. Components never need touching for content changes
 - `data/writing.ts` - articles (add new objects for new posts)
 - `data/awards.ts` - recognition list
 - `data/skills.ts` - skill categories; skills with a `projects` array link to project cards
-- `data/qa.ts` - everything Navi (the terminal widget) can answer, plus its keyword matcher
 - `data/roles.ts` - the four role lanes in the "What are you hiring for?" switcher
-- `data/principles.ts` - How I work principles, the first-90-days plan, and the city journey
+- `data/riskConsole.ts` - the EU AI Act cases the hero console classifies, each citing its article or annex
+- `data/principles.ts` - the principles in "How I think", and the city journey
 - `data/experience.ts` - `kpis` (headline numbers on each row) and `location` are optional
 
-## Navi, the terminal widget
+## Field notes reader view
 
-Navi is deliberately not an LLM: it is a deterministic keyword matcher over `data/qa.ts`,
-so it can never invent facts. To teach it a new answer, add an entry there. If a real
-model is ever wanted, swap the `answer()` call in `components/Terminal.tsx` for an API
-route and keep `data/qa.ts` as the grounding document.
+`components/FieldNotes.tsx` renders a summary and an outbound link today. Add a `body`
+field to an entry in `data/writing.ts` and extend the open panel to render it, and the
+section becomes a reader view without touching the layout.
 
 Replace `public/resume.pdf` to update the CV link, and `public/portrait.jpg` (portrait crop, about 3:5) for the photo.
 

@@ -1,13 +1,13 @@
 /**
- * The "Hiring for…" switcher. One lane per role family, in Navina's
- * preference order. Every proof point is from her verified record.
+ * The role switcher. One lane per role family, in Navina's own preference
+ * order. Every proof point maps to something on her verified record.
  */
 export type RoleLane = {
   id: string;
   label: string;
   short: string;
   pitch: string;
-  proof: { stat: string; line: string }[];
+  proof: { stat: string; line: string; source: string }[];
   work: { name: string; href: string }[];
   tools: string[];
 };
@@ -16,73 +16,73 @@ export const roleLanes: RoleLane[] = [
   {
     id: "pm",
     label: "AI Product Manager",
-    short: "Product",
+    short: "product",
     pitch:
-      "I have owned an AI roadmap end to end: discovery, success metrics, launch and iteration, with engineers, researchers and paying users in the loop.",
+      "I have owned an AI roadmap end to end, with engineers, researchers and paying users in the loop, and I decide what ships by what the numbers do afterwards.",
     proof: [
-      { stat: "10,000+", line: "users across four production AI systems I owned at iQube, generating about €110K in platform revenue" },
-      { stat: "3.2 → 4.6", line: "CSAT lift, by defining success metrics before launch and iterating on user evidence" },
-      { stat: "−35%", line: "iteration cycle time while leading 12+ engineers across six concurrent programmes" },
+      { stat: "10,000+", line: "people used the four production AI systems I owned, worth about €110K in platform revenue", source: "iQube" },
+      { stat: "3.2 to 4.6", line: "CSAT, by setting the success metric before launch and iterating on user evidence", source: "iQube" },
+      { stat: "35% faster", line: "iteration cycles while leading 12+ engineers across six concurrent programmes", source: "iQube" },
     ],
     work: [
-      { name: "Atlas PRD", href: "#project-atlas-prd" },
-      { name: "IGNITRIX", href: "#project-ignitrix" },
-      { name: "AIEF", href: "#project-aief" },
+      { name: "Atlas PRD", href: "#work-atlas-prd" },
+      { name: "IGNITRIX", href: "#work-ignitrix" },
+      { name: "AIEF", href: "#work-aief" },
     ],
-    tools: ["Roadmaps", "PRDs", "KPI design", "A/B testing", "Agile", "Stakeholder management"],
+    tools: ["Roadmaps", "PRDs", "Success metrics", "A/B testing", "Agile delivery", "Stakeholder management"],
   },
   {
     id: "solutions",
-    label: "Solutions & Forward Deployed",
-    short: "Solutions",
+    label: "Solutions and forward deployed",
+    short: "solutions",
     pitch:
-      "I sit with the client, find the real bottleneck, and ship the fix with engineering. Enterprise delivery is where I learned to be calm under pressure.",
+      "I sit with the client, find the bottleneck that is actually costing them, and ship the fix with engineering. Enterprise delivery is where I learned to stay calm.",
     proof: [
-      { stat: "80%", line: "ML model efficiency gain for three Fortune 500 clients at e2open, by finding bottlenecks and shipping targeted fixes" },
-      { stat: "−25%", line: "delivery cycles, by resolving recurring production and data quality failures across 120+ countries" },
-      { stat: "100,000+", line: "records flowing through API-first REST integrations I specified across 6+ providers" },
+      { stat: "80%", line: "ML model efficiency gain for three Fortune 500 clients, by finding bottlenecks and shipping targeted fixes", source: "e2open" },
+      { stat: "25% faster", line: "delivery cycles, by resolving the production and data quality failures that kept recurring", source: "e2open" },
+      { stat: "100,000+", line: "records moved onto API-first REST integrations I specified across six providers", source: "e2open" },
     ],
     work: [
-      { name: "IGNITRIX", href: "#project-ignitrix" },
-      { name: "AuditAI", href: "#project-auditai" },
-      { name: "Ready72", href: "#project-ready72" },
+      { name: "IGNITRIX", href: "#work-ignitrix" },
+      { name: "AuditAI", href: "#work-auditai" },
+      { name: "Ready72", href: "#work-ready72" },
     ],
-    tools: ["Python", "SQL", "REST APIs", "C# / .NET", "Azure", "Client delivery"],
+    tools: ["Python", "SQL", "REST APIs", "C# and .NET", "Azure", "Client delivery"],
   },
   {
     id: "strategy",
-    label: "AI Strategy & Governance",
-    short: "Strategy",
+    label: "AI strategy and governance",
+    short: "strategy",
     pitch:
-      "I can explain what the EU AI Act means for your roadmap, then build the tooling that proves you comply. Consulting rigour, engineer's hands.",
+      "I can tell you what the EU AI Act means for your roadmap on Monday, and build the tooling that proves you comply by the end of the quarter.",
     proof: [
-      { stat: "4 in 1", line: "governance frameworks, including the EU AI Act, unified in one ontology for my MSc dissertation (AIEF)" },
-      { stat: "3 → 5", line: "deliverables on a UNESCO-backed programme after I spotted a data visibility gap, leading a team of 5" },
-      { stat: "3", line: "workstreams I lead for RetailCache via ISCG, from sentiment research to a market-facing white paper" },
+      { stat: "Four frameworks", line: "including the EU AI Act, unified in one ontology so every finding traces to a requirement", source: "MSc dissertation, AIEF" },
+      { stat: "3 to 5", line: "deliverables on a UNESCO-backed programme after I found a data visibility gap, leading a team of five", source: "pS-Eau and LEWAP" },
+      { stat: "Three workstreams", line: "I lead for a fashion retail client, from sentiment research to a market-facing white paper", source: "RetailCache via ISCG" },
     ],
     work: [
-      { name: "AIEF", href: "#project-aief" },
-      { name: "AuditAI", href: "#project-auditai" },
-      { name: "Essays", href: "#writing" },
+      { name: "AIEF", href: "#work-aief" },
+      { name: "AuditAI", href: "#work-auditai" },
+      { name: "Field notes", href: "#notes" },
     ],
-    tools: ["EU AI Act", "GDPR (certified)", "Risk frameworks", "Market sizing", "OKRs", "Exec communication"],
+    tools: ["EU AI Act", "GDPR, certified", "Risk frameworks", "Market sizing", "OKRs", "Executive communication"],
   },
   {
     id: "data",
-    label: "Data & Business Analyst",
-    short: "Data",
+    label: "Data and business analyst",
+    short: "data",
     pitch:
-      "I turn messy operational data into a decision someone can act on by Monday, and I explain it so the room actually believes it.",
+      "I turn operational mess into a decision someone can act on by Monday, and I present it so the room believes the number.",
     proof: [
-      { stat: "92%", line: "predictive accuracy with Random Forest and XGBoost ensembles at IIT Madras" },
-      { stat: "Loss model", line: "a quantitative loss-based market sizing model for a fashion retail client, built as RetailCache project lead" },
-      { stat: "8 mo", line: "of production and inventory analytics at White House India, presented to planning and merchandising" },
+      { stat: "92%", line: "predictive accuracy from Random Forest and XGBoost ensembles on behavioural data", source: "IIT Madras" },
+      { stat: "Loss model", line: "sizing where a fashion retailer leaks value, plus the data behind their fraud detection work", source: "RetailCache via ISCG" },
+      { stat: "8 months", line: "of production and inventory analytics presented to planning and merchandising", source: "White House India" },
     ],
     work: [
-      { name: "AuditAI", href: "#project-auditai" },
-      { name: "EIREVAL", href: "#project-eireval" },
+      { name: "AuditAI", href: "#work-auditai" },
+      { name: "EIREVAL", href: "#work-eireval" },
       { name: "Experience", href: "#experience" },
     ],
-    tools: ["SQL", "Python", "Power BI", "Tableau", "Excel", "Forecasting"],
+    tools: ["SQL", "Python", "Power BI", "Tableau", "Forecasting", "Market sizing"],
   },
 ];

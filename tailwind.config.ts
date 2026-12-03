@@ -1,39 +1,39 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens: "Chennai marigold meets Liffey blue".
- * paper / surface / ink / muted / line are warm neutrals.
- * accent (Liffey blue) is the working colour on light surfaces.
- * accentSoft (marigold) is the signature colour, used sparingly and on navy.
+ * "Marked Up" — an auditor's document.
+ * Ink on paper, with one signal colour used only as a highlighter mark.
+ * Nothing else in the system is allowed to be yellow.
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "#F4F1EA",
-        surface: "#FBFAF6",
-        ink: "#10151C",
-        muted: "#5E646D",
-        line: "#DCD6CA",
-        navy: "#0B1622",
-        navy2: "#132233",
-        accent: "#2B5A87",
-        accentSoft: "#E8A33D",
-        marigold: "#E8A33D",
-        mist: "#9DB6D3",
+        paper: "#FAFAF8",
+        sheet: "#FFFFFF",
+        ink: "#000000",
+        slate: "#5B6168",
+        stone: "#E4E3DD",
+        stonedim: "#F0EFEA",
+        mark: "#FFE24A",
+        panel: "#101010",
       },
       fontFamily: {
-        display: ["'Fraunces Variable'", "Georgia", "serif"],
-        body: ["'Inter Variable'", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
+        display: ["'Bricolage Grotesque Variable'", "system-ui", "sans-serif"],
+        sans: ["'IBM Plex Sans Variable'", "system-ui", "sans-serif"],
+        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
       },
-      borderRadius: {
-        sm: "6px",
-        card: "14px",
+      fontSize: {
+        micro: ["0.75rem", { lineHeight: "1.4" }],
+        small: ["0.875rem", { lineHeight: "1.55" }],
+        base: ["1.0625rem", { lineHeight: "1.62" }],
+        lead: ["1.25rem", { lineHeight: "1.5" }],
       },
-      maxWidth: {
-        page: "78rem",
+      maxWidth: { page: "80rem", read: "34rem" },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.16, 1, 0.3, 1)",
+        inout: "cubic-bezier(0.65, 0, 0.35, 1)",
       },
     },
   },

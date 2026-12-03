@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     name: "AIEF",
     flagship: true,
-    tag: "Research · AI Governance",
+    tag: "Research, AI Governance",
     summary:
       "An ontology-driven engine that assesses an AI research proposal against four governance frameworks at once.",
     problem:
@@ -42,7 +42,7 @@ export const projects: Project[] = [
   {
     name: "AuditAI",
     featured: true,
-    tag: "Credit risk · Responsible AI",
+    tag: "Credit risk, Responsible AI",
     summary:
       "A credit-risk model, fairness checks, and an automated audit report you can rerun when the data changes.",
     problem:
@@ -64,7 +64,7 @@ export const projects: Project[] = [
   {
     name: "IGNITRIX",
     featured: true,
-    tag: "Full-stack · Agentic AI",
+    tag: "Full-stack, Agentic AI",
     summary:
       "A dual-agent financial advisor with a React frontend, Node gateway, and retrieval grounding.",
     problem:
@@ -100,7 +100,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ready72",
-    tag: "Hackathon · AI for Public Safety",
+    tag: "Hackathon, AI for Public Safety",
     summary:
       "A power-outage resilience planner that turns a government emergency booklet into a cited, household-specific emergency plan.",
     problem:
@@ -129,7 +129,7 @@ export const projects: Project[] = [
   },
   {
     name: "PPD Talkbot (Chatner)",
-    tag: "Full-stack · AI for Health",
+    tag: "Full-stack, AI for Health",
     summary:
       "A fine-tuned voice-enabled chatbot helping new mothers recognise postpartum depression early.",
     problem:

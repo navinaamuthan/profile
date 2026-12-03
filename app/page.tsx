@@ -1,16 +1,14 @@
-import Nav from "@/components/Nav";
+import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import RoleFit from "@/components/RoleFit";
-import Numbers from "@/components/Numbers";
 import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Principles from "@/components/Principles";
-import Journey from "@/components/Journey";
-import Skills from "@/components/Skills";
-import Recognition from "@/components/Recognition";
-import Writing from "@/components/Writing";
-import Contact from "@/components/Contact";
-import Terminal from "@/components/Terminal";
+import Toolkit from "@/components/Toolkit";
+import Work from "@/components/Work";
+import Craft from "@/components/Craft";
+import FieldNotes from "@/components/FieldNotes";
+import Ledger from "@/components/Ledger";
+import Colophon from "@/components/Colophon";
+import CommandPalette from "@/components/CommandPalette";
 
 export default function Home() {
   return (
@@ -18,21 +16,19 @@ export default function Home() {
       <a href="#fit" className="skip-link">
         Skip to main content
       </a>
-      <Nav />
+      <SiteHeader />
       <main>
         <Hero />
         <RoleFit />
-        <Numbers />
         <Experience />
-        <Projects />
-        <Principles />
-        <Journey />
-        <Skills />
-        <Recognition />
-        <Writing />
+        <Toolkit />
+        <Work />
+        <Craft />
+        <FieldNotes />
+        <Ledger />
       </main>
-      <Contact />
-      <Terminal />
+      <Colophon />
+      <CommandPalette />
     </>
   );
 }

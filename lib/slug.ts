@@ -1,7 +1,7 @@
-/** Stable element id for a project card, shared by Projects and Skills. */
+/** Stable element id for a work entry, shared by Work, RoleFit and the palette. */
 export function projectId(name: string): string {
   return (
-    "project-" +
+    "work-" +
     name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")

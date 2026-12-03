@@ -16,15 +16,17 @@ export const experience: Experience[] = [
     role: "Project Lead",
     period: "Oct 2026 to Present",
     location: "Dublin",
-    kpis: ["3 workstreams","Project Lead","Fashion retail"],
+    kpis: ["3 workstreams", "Fraud analytics", "Client-facing"],
     summary:
-      "Leading a fashion retail consulting engagement through the Irish Strategy Consulting Group, running three coordinated workstreams from research through to a market-facing deliverable.",
+      "Leading a fashion retail engagement through the Irish Strategy Consulting Group: three workstreams, a lead on each, and direct accountability to the client. The remit is decision-ready insight, not raw analysis.",
     points: [
-      "Designed and executed customer sentiment research on satisfaction and attrition drivers for a fashion retail client",
-      "Built a quantitative loss-based market sizing model to estimate addressable opportunity",
-      "Coordinating insights across three workstreams (sentiment research, market sizing, and a white paper) so findings flow into one cohesive deliverable",
+      "Set the technical strategy for the engagement and run three workstreams that feed one another: sentiment research explains why customers leave, loss modelling quantifies what that costs, and a white paper carries both to market",
+      "Designed and ran customer sentiment research to identify the real satisfaction and attrition drivers for the client",
+      "Built a quantitative loss-based market sizing model so the client can size where value leaks and decide where to invest",
+      "Working on the data behind the client's fraud detection platform, including cyber fraud analysis, with the team building a model to detect and counter it",
+      "Positioning the white paper as a market-facing publication that establishes both the client and ISCG as credible voices in the sector",
     ],
-    tools: ["Market research", "Quantitative modelling", "Strategy", "Client delivery", "Data analysis"],
+    tools: ["Technical strategy", "Fraud analytics", "Quantitative modelling", "Market research", "Client delivery"],
   },
   {
     company: "pS-Eau (LEWAP / UNESCO)",

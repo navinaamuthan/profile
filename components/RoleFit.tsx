@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { roleLanes } from "@/data/roles";
 import { personal } from "@/data/personal";
 
@@ -9,95 +10,94 @@ export default function RoleFit() {
   const lane = roleLanes.find((l) => l.id === active) ?? roleLanes[0];
 
   return (
-    <section id="fit" className="on-dark relative z-[2] bg-navy text-paper">
-      <div className="mx-auto max-w-page px-6 py-20 md:px-10 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <p className="label flex items-center gap-3">
-              <span className="text-marigold">01</span>
-              <span aria-hidden className="h-px w-8 bg-paper/30" />
-              <span>The 30-second read</span>
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.04]">
-              What are you <em className="italic text-marigold">hiring</em> for?
-            </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-paper/65">
-              Pick the role. I&apos;ll show you the three facts that matter for it.
-            </p>
+    <section id="fit" className="border-y border-stone bg-sheet px-5 py-16 md:px-8 lg:py-20">
+      <div className="mx-auto max-w-page">
+        <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
+          <h2 className="text-[clamp(2.1rem,5vw,4rem)]">What are you hiring for?</h2>
+          <p className="max-w-read text-base text-slate">
+            Four lanes, same person. Pick one and the page answers with the three facts that decide it.
+          </p>
+        </div>
 
-            <div role="tablist" aria-label="Role family" className="mt-8 grid grid-cols-2 gap-2 lg:grid-cols-1">
-              {roleLanes.map((l, i) => (
-                <button
-                  key={l.id}
-                  role="tab"
-                  id={`tab-${l.id}`}
-                  aria-selected={l.id === active}
-                  aria-controls="fit-panel"
-                  onClick={() => setActive(l.id)}
-                  className="role-tab"
-                >
-                  <span className="label !text-[10.5px]">0{i + 1}</span>
-                  <span className="mt-1 block text-[15px] font-semibold text-paper">{l.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+        <div role="tablist" aria-label="Role family" className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          {roleLanes.map((l) => {
+            const on = l.id === active;
+            return (
+              <button
+                key={l.id}
+                role="tab"
+                id={`tab-${l.id}`}
+                aria-selected={on}
+                aria-controls="fit-panel"
+                onClick={() => setActive(l.id)}
+                className="relative pb-2 font-display text-[clamp(1.15rem,2.1vw,1.6rem)] font-bold tracking-tight transition-colors"
+                style={{ color: on ? "var(--ink)" : "var(--slate)" }}
+              >
+                {l.label}
+                {on && (
+                  <motion.span
+                    layoutId="fit-underline"
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-ink"
+                    transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-          <div
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={lane.id}
             id="fit-panel"
             role="tabpanel"
             aria-labelledby={`tab-${lane.id}`}
-            key={lane.id}
-            className="swap-in min-w-0"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 border-t border-ink pt-8"
           >
-            <p className="max-w-3xl font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-normal leading-snug text-paper">
-              <span className="text-marigold">“</span>
+            <p className="max-w-[46ch] font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-bold leading-[1.12] tracking-tight">
               {lane.pitch}
-              <span className="text-marigold">”</span>
             </p>
 
-            <ol className="mt-10 grid gap-px overflow-hidden rounded-card border border-paper/15 bg-paper/15 md:grid-cols-3">
+            <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
               {lane.proof.map((p) => (
-                <li key={p.line} className="bg-navy p-6 lg:p-7">
-                  <p className="font-display text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-none text-paper">
+                <div key={p.line}>
+                  <dt className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-bold leading-none tracking-tight">
                     {p.stat}
-                  </p>
-                  <p className="mt-4 text-[14px] leading-relaxed text-paper/70">{p.line}</p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              <div>
-                <p className="label">Proof to open</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {lane.work.map((w) => (
-                    <a key={w.name} href={w.href} className="chip-dark transition-colors hover:border-marigold hover:text-marigold">
-                      {w.name} ↘
-                    </a>
-                  ))}
+                  </dt>
+                  <dd className="mt-3 text-small leading-relaxed text-slate">
+                    {p.line}
+                    <span className="ident mt-2 block">{p.source}</span>
+                  </dd>
                 </div>
-              </div>
-              <div>
-                <p className="label">Toolkit for this role</p>
-                <p className="mt-3 text-[14px] leading-relaxed text-paper/75">{lane.tools.join(" · ")}</p>
-              </div>
-            </div>
+              ))}
+            </dl>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-paper/15 pt-8">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-stone pt-6">
+              <p className="text-small text-slate">
+                Proof:{" "}
+                {lane.work.map((w, i) => (
+                  <span key={w.name}>
+                    <a href={w.href} className="font-medium text-ink underline-grow">
+                      {w.name}
+                    </a>
+                    {i < lane.work.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+                . Tools: {lane.tools.join(", ")}.
+              </p>
               <a
                 href={`mailto:${personal.email}?subject=${encodeURIComponent(lane.label + " role")}`}
-                className="btn btn-marigold"
+                className="btn btn-solid shrink-0"
               >
-                Talk to me about a {lane.short.toLowerCase()} role
-                <span aria-hidden>→</span>
-              </a>
-              <a href={personal.resumeUrl} className="btn btn-ghost-dark">
-                Download CV
+                Talk to me about {lane.short}
               </a>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

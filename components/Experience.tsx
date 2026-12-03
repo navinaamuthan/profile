@@ -1,84 +1,89 @@
 "use client";
 
 import { useState } from "react";
-import Section from "@/components/Section";
+import { AnimatePresence, motion } from "motion/react";
+import SectionHead from "@/components/SectionHead";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
   const [open, setOpen] = useState<string | null>(`${experience[0].role}-${experience[0].company}`);
 
   return (
-    <Section
-      id="experience"
-      index="02"
-      label="Experience"
-      title={
-        <>
-          Five years of shipping, <em className="italic text-accent">numbers first.</em>
-        </>
-      }
-      intro="Product, enterprise delivery, consulting and research across Chennai, Coimbatore, Bangalore and Dublin. Open any role for the detail."
-    >
-      <ol className="border-t border-ink">
-        {experience.map((e) => {
-          const id = `${e.role}-${e.company}`;
-          const isOpen = open === id;
-          return (
-            <li key={id} className="border-b border-line">
-              <button
-                type="button"
-                className="exp-row group grid w-full grid-cols-[1fr_auto] items-start gap-x-6 gap-y-3 py-7 text-left md:grid-cols-[10rem_minmax(0,1fr)_auto_auto] md:items-center"
-                aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : id)}
-              >
-                <span className="order-2 col-span-2 md:order-none md:col-span-1">
-                  <span className="label block !text-ink/70">{e.period}</span>
-                  {e.location ? <span className="label mt-1 block !text-[10.5px]">{e.location}</span> : null}
-                </span>
-                <span className="order-1 min-w-0 md:order-none">
-                  <span className="block font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-medium leading-tight transition-colors group-hover:text-accent">
-                    {e.role}
-                  </span>
-                  <span className="mt-1 block text-[15px] text-muted">{e.company}</span>
-                </span>
-                <span className="order-3 col-span-2 flex flex-wrap gap-2 md:order-none md:col-span-1 md:justify-end">
-                  {e.kpis?.map((k) => (
-                    <span key={k} className="rounded-full bg-accent/[0.08] px-3 py-1 text-[12.5px] font-semibold text-accent">
-                      {k}
+    <section id="experience" className="px-5 py-16 md:px-8 lg:py-20">
+      <div className="mx-auto max-w-page">
+        <SectionHead
+          title="Five years of shipping, with the numbers attached"
+          standfirst="Product, enterprise delivery, consulting and research across Chennai, Coimbatore, Bangalore and Dublin. Open a role for the detail."
+        />
+
+        <ol className="mt-12 border-t border-ink">
+          {experience.map((e) => {
+            const id = `${e.role}-${e.company}`;
+            const isOpen = open === id;
+            return (
+              <li key={id} className="row">
+                <h3>
+                  <button
+                    type="button"
+                    className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-2 py-6 text-left md:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,16rem)_auto]"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpen(isOpen ? null : id)}
+                  >
+                    <span className="ident order-2 md:order-none">
+                      {e.period}
+                      {e.location ? <span className="block">{e.location}</span> : null}
                     </span>
-                  ))}
-                </span>
-                <span
-                  className="expand-btn order-1 md:order-none"
-                  style={{ transform: isOpen ? "rotate(45deg)" : undefined }}
-                  aria-hidden
-                >
-                  +
-                </span>
-              </button>
-              {isOpen && (
-                <div className="swap-in grid gap-6 pb-10 md:grid-cols-[10rem_minmax(0,1fr)]">
-                  <div />
-                  <div className="max-w-3xl">
-                    <p className="text-[17px] leading-relaxed text-ink">{e.summary}</p>
-                    <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ink/80">
-                      {e.points.map((p) => (
-                        <li key={p.slice(0, 48)} className="grid grid-cols-[1.25rem_1fr]">
-                          <span className="text-marigold" aria-hidden>
-                            ✦
-                          </span>
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="label mt-6">{e.tools.join("  ·  ")}</p>
-                  </div>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </Section>
+                    <span className="order-1 min-w-0 md:order-none">
+                      <span className="block font-display text-[clamp(1.3rem,2.3vw,1.8rem)] font-bold tracking-tight">
+                        {e.role}
+                      </span>
+                      <span className="mt-0.5 block text-base text-slate">{e.company}</span>
+                    </span>
+                    <span className="order-3 col-span-2 text-small text-slate md:order-none md:col-span-1">
+                      {e.kpis?.join(" / ")}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="order-1 self-center text-2xl font-light leading-none transition-transform duration-300 ease-out md:order-none"
+                      style={{ transform: isOpen ? "rotate(45deg)" : "none" }}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h3>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid gap-x-8 pb-9 md:grid-cols-[8.5rem_minmax(0,1fr)]">
+                        <div />
+                        <div className="max-w-[68ch]">
+                          <p className="text-lead leading-snug">{e.summary}</p>
+                          <ul className="mt-5 space-y-2.5">
+                            {e.points.map((p) => (
+                              <li key={p.slice(0, 40)} className="grid grid-cols-[1.6rem_1fr] text-base text-slate">
+                                <span aria-hidden className="mt-[0.72em] h-px w-3 bg-ink" />
+                                {p}
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="ident mt-5">{e.tools.join("  /  ")}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
   );
 }
