@@ -10,6 +10,7 @@ import FieldNotes from "@/components/FieldNotes";
 import Ledger from "@/components/Ledger";
 import Colophon from "@/components/Colophon";
 import CommandPalette from "@/components/CommandPalette";
+import ScrollRail from "@/components/ScrollRail";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         Skip to main content
       </a>
       <SiteHeader />
+      <ScrollRail />
       <main>
         <Hero />
         <RoleFit />

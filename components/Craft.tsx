@@ -5,21 +5,19 @@ import { personal } from "@/data/personal";
 
 export default function Craft() {
   return (
-    <section id="craft" className="border-y border-stone bg-sheet px-5 py-16 md:px-8 lg:py-20">
+    <section id="craft" className="border-y border-stone bg-sheet px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <SectionHead
           title="How I work"
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-16">
-          <ol className="border-t border-ink">
+          <ol className="grid border-t border-ink sm:grid-cols-2">
             {principles.map((p) => (
-              <li key={p.title} className="row grid gap-x-10 gap-y-2 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
-                <div>
-                  <h3 className="text-[1.35rem]">{p.title}</h3>
-                  <p className="mt-2 max-w-[56ch] text-base text-slate">{p.body}</p>
-                </div>
-                <p className="ident sm:pt-2 sm:text-right">{p.proof}</p>
+              <li key={p.title} className="row py-5 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7">
+                <h3 className="text-[1.2rem]">{p.title}</h3>
+                <p className="mt-1.5 text-small leading-relaxed text-slate">{p.body}</p>
+                <p className="ident mt-2">{p.proof}</p>
               </li>
             ))}
           </ol>

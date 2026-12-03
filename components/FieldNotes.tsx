@@ -12,10 +12,10 @@ import { articles } from "@/data/writing";
 export default function FieldNotes() {
   const published = articles.filter((a) => a.status === "published");
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const [open, setOpen] = useState<string | null>(published.find((a) => a.featured)?.title ?? published[0]?.title ?? null);
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="notes" className="px-5 py-16 md:px-8 lg:py-24">
+    <section id="notes" className="px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
           <h2 className="text-[clamp(2.1rem,5vw,4rem)]">Field notes</h2>

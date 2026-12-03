@@ -7,10 +7,10 @@ import { experience } from "@/data/experience";
 import CareerChart from "@/components/CareerChart";
 
 export default function Experience() {
-  const [open, setOpen] = useState<string | null>(`${experience[0].role}-${experience[0].company}`);
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="experience" className="px-5 py-16 md:px-8 lg:py-20">
+    <section id="experience" className="px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <SectionHead
           title="Where I have worked"

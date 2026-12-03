@@ -11,7 +11,7 @@ export default function RoleFit() {
   const lane = roleLanes.find((l) => l.id === active) ?? roleLanes[0];
 
   return (
-    <section id="fit" className="border-y border-stone bg-sheet px-5 py-16 md:px-8 lg:py-20">
+    <section id="fit" className="border-y border-stone bg-sheet px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
           <h2 className="text-[clamp(2.1rem,5vw,4rem)]">What are you hiring for?</h2>

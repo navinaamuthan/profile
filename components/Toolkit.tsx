@@ -23,7 +23,7 @@ const norm = (v: string) => v.toLowerCase().replace(/[^a-z]/g, "");
 
 export default function Toolkit() {
   const [readout, setReadout] = useState<{ name: string; where: string } | null>(null);
-  const [only, setOnly] = useState(false);
+  const [only, setOnly] = useState(true);
 
   const roleUse = useMemo(() => {
     const pairs: [string, string][] = [];
@@ -50,11 +50,11 @@ export default function Toolkit() {
   const proved = skillCategories.reduce((n, c) => n + c.skills.filter((s) => where(s)).length, 0);
 
   return (
-    <section id="toolkit" className="px-5 py-16 md:px-8 lg:py-20">
+    <section id="toolkit" className="px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <SectionHead
           title="What I use"
-          standfirst="Filled tiles are the ones with a receipt. Hover one to see where it came from."
+          standfirst="These all carry a receipt. Hover one to see where it came from."
           aside={
             <div className="mt-5">
               <div className="flex items-baseline gap-3">
@@ -66,7 +66,7 @@ export default function Toolkit() {
                 className="btn btn-line mt-4 !py-2 !px-4 text-small"
                 aria-pressed={only}
               >
-                {only ? "Show everything" : "Show only the proved"}
+                {only ? "Show everything I touch" : "Show only the proved"}
               </button>
             </div>
           }

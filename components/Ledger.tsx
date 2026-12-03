@@ -7,151 +7,77 @@ import { certifications } from "@/data/certifications";
 
 const isWin = (o: string) => /winner|top 0\.5/i.test(o);
 const isFinal = (o: string) => /finalist/i.test(o);
-
-/** How big the field was. Drives the bar, so scale is visible rather than claimed. */
-function fieldOf(a: { scale: string; title: string }) {
-  const s = `${a.scale} ${a.title}`.toLowerCase();
-  if (/50,000|global|international/.test(s)) return { label: "Global", w: 100 };
-  if (/national/.test(s)) return { label: "National", w: 72 };
-  if (/regional/.test(s)) return { label: "Regional", w: 48 };
-  if (/university|chapter|postgraduate|trinity/.test(s)) return { label: "University", w: 32 };
-  return null;
-}
-
 const ease = [0.16, 1, 0.3, 1] as const;
 
-function Percentile() {
-  const dots = Array.from({ length: 200 }, (_, i) => i);
-  return (
-    <svg viewBox="0 0 200 72" className="w-full max-w-[22rem]" role="img" aria-label="One filled square in two hundred: the top 0.5 percent of fifty thousand teams.">
-      {dots.map((d) => {
-        const col = d % 25;
-        const row = Math.floor(d / 25);
-        const lit = d === 0;
-        return (
-          <motion.rect
-            key={d}
-            x={col * 8}
-            y={row * 9}
-            width="5.5"
-            height="5.5"
-            fill={lit ? "#FFE24A" : "#E4E3DD"}
-            stroke={lit ? "#0A0A0A" : "none"}
-            strokeWidth="1"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.25, delay: lit ? 1.1 : Math.min(d * 0.004, 0.9), ease }}
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
+/** Wins take a full tile, finals a bordered one, roles a quiet one.
+ *  Nothing is stretched to fill a grid: the layout reflects the rank. */
 export default function Ledger() {
-  const rank = (o: string) => (isWin(o) ? 0 : isFinal(o) ? 1 : 2);
-  const ranked = [...awards].sort((a, b) => rank(a.outcome) - rank(b.outcome));
-  const wins = awards.filter((a) => isWin(a.outcome)).length;
-  const finals = awards.filter((a) => isFinal(a.outcome)).length;
+  const rank = (a: { outcome: string }) => (isWin(a.outcome) ? 0 : isFinal(a.outcome) ? 1 : 2);
+  const ranked = [...awards].sort((a, b) => rank(a) - rank(b));
 
   return (
-    <section id="record" className="border-t border-stone bg-sheet px-5 py-16 md:px-8 lg:py-20">
+    <section id="record" className="border-t border-stone bg-sheet px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
-        <SectionHead title="The record" />
+        <SectionHead title="Mentions" standfirst="Wins first, then finals, then the rooms I was asked into." />
 
-        <div className="mt-10 grid gap-10 border-y border-ink py-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <Percentile />
-            <p className="mt-4 max-w-[34ch] text-small text-slate">
-              One square in two hundred. That is where IGNITRIX landed against 50,000 teams at the Google
-              Cloud Agentic AI Hackathon.
-            </p>
-          </div>
-          <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:pt-2">
-            {[
-              [String(wins), "outright wins"],
-              [String(finals), "times a finalist"],
-              ["50,000+", "in the largest field entered"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="font-display text-[clamp(2.4rem,4.4vw,3.4rem)] font-bold leading-none">{n}</dt>
-                <dd className="mt-2 text-small leading-snug text-slate">{l}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <ul className="mt-12">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ranked.map((a, i) => {
-            const f = fieldOf(a);
             const win = isWin(a.outcome);
+            const headline = i === 0;
+            const fin = isFinal(a.outcome);
             return (
-              <li
+              <motion.li
                 key={a.title}
-                className="row group grid grid-cols-[3.4rem_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 py-5 md:grid-cols-[3.4rem_minmax(0,1fr)_9rem_minmax(0,13rem)]"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.45), ease }}
+                className={`group flex flex-col justify-between p-4 transition-transform duration-300 hover:-translate-y-1 ${
+                  win
+                    ? `bg-mark ${headline ? "lg:col-span-2" : ""}`
+                    : fin
+                      ? "border border-ink bg-paper"
+                      : "border border-stone bg-paper"
+                }`}
               >
-                <span className="ident">{a.year}</span>
-                <span>
-                  <span className="font-display text-[1.15rem] font-bold leading-snug tracking-tight transition-colors group-hover:text-slate md:text-[1.3rem]">
-                    {a.title}
-                  </span>
-                  {a.scale ? <span className="mt-0.5 block text-small text-slate">{a.scale}</span> : null}
-                </span>
-
-                <span className="col-span-2 md:col-span-1">
-                  {f ? (
-                    <>
-                      <svg viewBox="0 0 100 10" className="w-[8rem]" aria-hidden>
-                        <rect x="0" y="3" width="100" height="4" fill="#E4E3DD" />
-                        <motion.rect
-                          x="0"
-                          y="0"
-                          height="10"
-                          fill={win ? "#FFE24A" : "#0A0A0A"}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: f.w }}
-                          viewport={{ once: true, margin: "-40px" }}
-                          transition={{ duration: 0.6, delay: Math.min(i * 0.04, 0.4), ease }}
-                        />
-                      </svg>
-                      <span className="ident mt-1 block">{f.label} field</span>
-                    </>
-                  ) : null}
-                </span>
-
-                <span className="col-span-2 md:col-span-1 md:text-right">
-                  <span
-                    className={`inline-block text-small font-semibold ${
-                      win ? "mark-text is-marked" : "text-slate"
+                <div className="flex items-start justify-between gap-3">
+                  <p
+                    className={`font-display font-bold leading-tight tracking-tight ${
+                      headline ? "text-[1.6rem]" : win ? "text-[1.25rem]" : "text-[1.1rem]"
                     }`}
                   >
-                    {a.outcome}
-                  </span>
-                </span>
-              </li>
+                    {a.title}
+                  </p>
+                  <span className="ident shrink-0">{a.year}</span>
+                </div>
+                <div className="mt-6">
+                  <p className={`font-semibold ${win ? "text-base" : "text-small"}`}>{a.outcome}</p>
+                  {a.scale ? <p className="mt-0.5 text-small text-slate">{a.scale}</p> : null}
+                </div>
+                <span
+                  aria-hidden
+                  className={`mt-3 block h-[3px] origin-left transition-transform duration-300 group-hover:scale-x-100 ${
+                    win ? "bg-ink scale-x-100" : fin ? "bg-ink scale-x-0" : "bg-stone scale-x-0"
+                  }`}
+                />
+              </motion.li>
             );
           })}
         </ul>
 
-        <div className="mt-12">
-          <h3 id="certifications" className="text-xl">
-            Certifications
-          </h3>
-          <ul className="mt-4 grid gap-x-12 border-t border-ink sm:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((c) => (
-              <li key={c.id} className="row flex items-baseline justify-between gap-4 py-3">
-                {c.url ?? c.image ? (
-                  <a href={c.url ?? c.image} target="_blank" rel="noopener noreferrer" className="text-base font-medium underline-grow">
-                    {c.title}
-                  </a>
-                ) : (
-                  <span className="text-base font-medium">{c.title}</span>
-                )}
-                <span className="ident shrink-0">{c.issued}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 grid gap-x-10 gap-y-2 border-t border-ink pt-5 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((c) => (
+            <p key={c.id} className="flex items-baseline justify-between gap-4 text-small">
+              {c.url ?? c.image ? (
+                <a href={c.url ?? c.image} target="_blank" rel="noopener noreferrer" className="font-medium underline-grow">
+                  {c.title}
+                </a>
+              ) : (
+                <span className="font-medium">{c.title}</span>
+              )}
+              <span className="ident shrink-0">{c.issued}</span>
+            </p>
+          ))}
         </div>
       </div>
     </section>
