@@ -294,3 +294,12 @@ a.underline-grow:hover {
 .exp-row[aria-expanded="true"]::before {
   height: 62%;
 }
+
+/* SplitText needs a clipping parent per line so the reveal reads as a wipe. */
+.sh-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.sh-clip {
+  overflow: hidden;
+}

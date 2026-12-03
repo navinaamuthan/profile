@@ -16,7 +16,7 @@ export default function RoleFit() {
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-5">
           <h2 className="text-[clamp(2.1rem,5vw,4rem)]">What are you hiring for?</h2>
           <p className="max-w-read text-base text-slate">
-            Four lanes, same person. Pick one for the three facts that decide it.
+            Pick a lane and I will show you the three numbers that matter for it.
           </p>
         </div>
 

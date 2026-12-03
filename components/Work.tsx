@@ -170,8 +170,8 @@ export default function Work() {
     <section id="work" className="px-5 py-16 md:px-8 lg:py-20">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="Under the hood"
-          standfirst="Four builds, opened up. Diagrams, not adjectives."
+          title="Things I built"
+          standfirst="Each one opens three ways: what it does, how it is built, what it cost me."
         />
 
         <div className="mt-12 border-t border-ink">

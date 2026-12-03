@@ -13,8 +13,8 @@ export default function Experience() {
     <section id="experience" className="px-5 py-16 md:px-8 lg:py-20">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="Five years, four lanes, two degrees"
-          standfirst="Chennai to Dublin. The chart is the whole thing at a glance."
+          title="Where I have worked"
+          standfirst="Click any bar to open that role."
         />
 
         <CareerChart

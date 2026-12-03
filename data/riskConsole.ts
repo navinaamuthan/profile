@@ -104,6 +104,6 @@ export const cases: Case[] = [
     basis: "Outside the risk tiers",
     obligations: ["Nothing beyond GDPR and existing product law", "Voluntary codes of conduct if you want them"],
     firstMove:
-      "Ship it. Governance effort should go where the Act says the harm is, not spread evenly for the look of it.",
+      "Ship it. Governance effort should go where the Act says the harm actually is.",
   },
 ];

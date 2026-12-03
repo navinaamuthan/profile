@@ -8,8 +8,7 @@ export default function Craft() {
     <section id="craft" className="border-y border-stone bg-sheet px-5 py-16 md:px-8 lg:py-20">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="How I think about building this stuff"
-          standfirst="Six rules. Each one cost me something, on the project named beside it."
+          title="How I work"
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-16">

@@ -94,8 +94,7 @@ export default function Colophon() {
         <div className="mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-paper/15 pt-6">
           <p className="max-w-[58ch] text-small text-paper/45">
             Built by hand in Next.js and TypeScript, typeset in Bricolage Grotesque and IBM Plex, and
-            animated with GSAP. The risk console classifies against Regulation 2024/1689. No templates were
-            harmed.
+            animated with GSAP. The risk console classifies against Regulation 2024/1689.
           </p>
           <p className="ident !text-paper/45">
             {new Date().getFullYear()} Navina Ganapathy Amuthan

@@ -6,12 +6,12 @@ export const principles: { title: string; body: string; proof: string }[] = [
     proof: "iQube, CSAT 3.2 to 4.6",
   },
   {
-    title: "Compliance is a pipeline, not a checkbox",
-    body: "Fairness and risk checks belong in the build, rerunning whenever the data moves, not in a slide written once.",
+    title: "Put the checks in the pipeline",
+    body: "Fairness and risk checks belong in the build, rerunning whenever the data moves.",
     proof: "AuditAI",
   },
   {
-    title: "If it cannot cite the source, it cannot ship",
+    title: "If it cannot cite its source, it does not ship",
     body: "Grounding and verification come before polish, especially when someone is going to act on the answer.",
     proof: "Ready72",
   },
@@ -21,13 +21,13 @@ export const principles: { title: string; body: string; proof: string }[] = [
     proof: "IGNITRIX",
   },
   {
-    title: "The handoff to a human is a feature",
-    body: "In high-stakes AI, knowing the moment to step aside is part of the product, not an admission that it failed.",
+    title: "Know when to hand it to a person",
+    body: "In high-stakes AI, the moment the system steps aside is part of the product.",
     proof: "PPD Talkbot",
   },
   {
     title: "Ambiguous scope is the job",
-    body: "Undefined work is not a blocker to escalate. It is the thing I write down, size, and hand back as deliverables.",
+    body: "I write undefined work down, size it, and hand it back as deliverables.",
     proof: "LEWAP, scope 3 to 5",
   },
 ];

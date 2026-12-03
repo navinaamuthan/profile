@@ -72,8 +72,7 @@ export default function Hero() {
             </h1>
 
             <p className="hero-meta mt-8 max-w-[40ch] text-lead text-slate">
-              I work where engineers, clients and regulators meet, and take AI systems from roadmap to
-              production to audit.
+              I take AI products from roadmap to production, then make sure they hold up when a regulator, a client or a user checks.
             </p>
 
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-3">

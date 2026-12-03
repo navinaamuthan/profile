@@ -35,7 +35,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "OWL", "SHACL", "RDF", "SPARQL", "Groq LLM API", "RAG", "Next.js", "TypeScript"],
     metrics: ["207 governance requirements", "4 frameworks in one ontology", "Published persistent URI (w3id.org/aief)"],
-    lesson: "Ethics review that cannot show its work is not review, it is opinion.",
+    lesson: "A review is only worth something if every finding traces back to a requirement.",
     github: "https://github.com/navinaamuthan/ai-ethics-framework-tool",
     live: "https://w3id.org/aief/",
   },
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "scikit-learn", "JavaScript", "TypeScript", "Next.js", "React", "Groq LLM API", "Recharts"],
     metrics: ["3 fairness metrics, 2 protected attributes", "EU AI Act Annex III classification", "9-section audit report"],
-    lesson: "Compliance is not a checkbox. It is a pipeline you can rerun.",
+    lesson: "Bias checks belong in the pipeline, so they rerun every time the data moves.",
     github: "https://github.com/navinaamuthan/audit-ai",
   },
   {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "An evaluation harness benchmarking LLM performance on Irish and EU financial regulation, built to put numbers on what models get right and where they hallucinate. Designed for repeatable, diagnosable runs.",
     tech: ["Python", "LLM Evaluation", "Financial Regulation", "Test harnesses"],
     metrics: ["Regulation-grounded eval set"],
-    lesson: "You cannot deploy what you have not measured.",
+    lesson: "Nobody had measured this, so I measured it.",
     github: "https://github.com/navinaamuthan/eireval",
   },
   {
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       "Problem framing, user segments, success metrics and a rollout strategy for a product that would let migrants carry their credit history across borders. Published as a site rather than a PDF so people actually read it.",
     tech: ["Product Strategy", "PRD", "Fintech", "UX writing"],
     metrics: ["Live hosted spec"],
-    lesson: "A specification is easier to review when it is treated as a product, not a document.",
+    lesson: "People actually read a spec when you publish it as a website.",
     github: "https://github.com/navinaamuthan/atlas-prd",
     live: "https://atlas-prd.vercel.app",
   },
@@ -138,7 +138,7 @@ export const projects: Project[] = [
       "Final-year project pairing PPD prediction models with a Django chatbot powered by a fine-tuned OpenAI model: multi-turn empathetic chat, Whisper voice input, spoken responses, and guardrails that push severe cases toward professional help.",
     tech: ["Python", "Django", "JavaScript", "Fine-tuned OpenAI model", "Whisper", "scikit-learn", "TTS"],
     metrics: ["EDA to deployed chatbot, end to end", "Team of 3"],
-    lesson: "In health AI, the handoff to a human is a feature, not a failure.",
+    lesson: "The most important thing it does is hand the mother over to a clinician.",
     github: "https://github.com/navinaamuthan/Post-Partum-Depression-Analysis",
   },
   {
@@ -152,6 +152,6 @@ export const projects: Project[] = [
       "Contributed as ML Engineer across three Omdena chapters: autism prediction in toddlers (health screening models where a false negative is a missed child), sustainable farming AI for smallholders in Kano State, Nigeria, and a cost-of-living chatbot for Lublin, Poland. Each project ran on a distributed global volunteer team turning messy data into usable models for a real community.",
     tech: ["Python", "scikit-learn", "NLP", "ML", "Remote Collaboration"],
     metrics: ["3 projects", "3 countries", "Recommendation for high performance"],
-    lesson: "Open source teaches you to write code and docs for strangers. So does good product work.",
+    lesson: "You write everything for strangers, because the next contributor is one.",
   },
 ];
