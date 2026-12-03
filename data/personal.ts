@@ -1,10 +1,10 @@
 export const personal = {
   name: "Navina Ganapathy Amuthan",
   firstName: "Navina",
-  roleLine: "Product Manager & AI Engineer · Dublin, Ireland",
+  roleLine: "AI Product Manager & Solutions Engineer · Dublin, Ireland",
   intro: [
-    "I take AI products from idea to production to compliance. MSc Computer Science (Intelligent Systems), Trinity College Dublin, Distinction.",
-    "Product Manager at iQube: four production AI systems, 10,000+ users, 12+ engineers. Product Engineer at e2open: enterprise delivery across 120+ countries. Project Lead on a UNESCO-backed programme. ML research at Samsung R&D and IIT Madras. Currently consulting with RetailCache on customer intelligence for fashion retail.",
+    "I take AI products from idea to production to compliance. MSc Computer Science (Intelligent Systems), Trinity College Dublin, Distinction, with a dissertation on EU AI Act governance.",
+    "Product Manager at iQube: four production AI systems, 10,000+ users, about €110K platform revenue, CSAT up from 3.2 to 4.6. Product Engineer at e2open: ML efficiency up 80% and delivery cycles down 25% for three Fortune 500 clients across 120+ countries. Project Lead on a UNESCO-backed programme (scope widened from 3 to 5 deliverables). ML research at Samsung R&D and IIT Madras. Currently consulting with RetailCache on customer intelligence for fashion retail.",
   ],
   location: "Dublin, Ireland",
   email: "navinagamuthan@gmail.com",

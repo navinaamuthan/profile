@@ -10,7 +10,7 @@ export default function Skills() {
   const jumpToProjects = (names: string[]) => {
     const first = projects.find((p) => p.name === names[0]);
     if (first && !first.flagship && !first.featured) {
-      window.dispatchEvent(new CustomEvent("finder-open", { detail: first.name }));
+      document.getElementById(projectId(first.name))?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     const targets = names
@@ -28,13 +28,21 @@ export default function Skills() {
 
   const jumpToCert = (certId: string) => {
     document.getElementById("certifications")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("cert-spotlight", { detail: certId }));
-    }, 350);
+    void certId;
   };
 
   return (
-    <Section id="skills" index="04" label="Skills">
+    <Section
+      id="skills"
+      index="06"
+      label="Toolkit"
+      title={
+        <>
+          Technical enough to <em className="italic text-accent">read the code.</em>
+        </>
+      }
+      intro="Highlighted skills jump to the project that proves them."
+    >
       <div className="skills-matrix">
         {skillCategories.map((c) => (
           <div key={c.id} className="skills-row">

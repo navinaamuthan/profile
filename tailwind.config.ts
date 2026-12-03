@@ -1,30 +1,39 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens. One accent (bronze); accentSoft is the same hue lightened
- * for use on the navy surface. Everything else is a warm neutral.
+ * Design tokens: "Chennai marigold meets Liffey blue".
+ * paper / surface / ink / muted / line are warm neutrals.
+ * accent (Liffey blue) is the working colour on light surfaces.
+ * accentSoft (marigold) is the signature colour, used sparingly and on navy.
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "#F2EDE4",
-        surface: "#FFFEFB",
-        ink: "#141C24",
-        muted: "#6B6560",
-        line: "#D9D0C4",
-        navy: "#0F1C2E",
-        accent: "#8F5F33",
-        accentSoft: "#D4B896",
+        paper: "#F4F1EA",
+        surface: "#FBFAF6",
+        ink: "#10151C",
+        muted: "#5E646D",
+        line: "#DCD6CA",
+        navy: "#0B1622",
+        navy2: "#132233",
+        accent: "#2B5A87",
+        accentSoft: "#E8A33D",
+        marigold: "#E8A33D",
+        mist: "#9DB6D3",
       },
       fontFamily: {
-        display: ["var(--font-grotesk)", "system-ui", "sans-serif"],
-        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["'Fraunces Variable'", "Georgia", "serif"],
+        body: ["'Inter Variable'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        sm: "8px",
-        card: "12px",
+        sm: "6px",
+        card: "14px",
+      },
+      maxWidth: {
+        page: "78rem",
       },
     },
   },

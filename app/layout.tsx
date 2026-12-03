@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { personal } from "@/data/personal";
 
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 const siteUrl = "https://navinaamuthan.vercel.app";
 
@@ -16,11 +13,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Navina Ganapathy Amuthan | Product Manager & AI Engineer · Dublin",
+      "Navina Ganapathy Amuthan | AI Product Manager · Dublin",
     template: "%s | Navina Ganapathy Amuthan",
   },
   description:
-    "Product management, AI engineering, data science, business analysis, and tech consulting in Dublin. TCD MSc Computer Science, Distinction. No sponsorship required.",
+    "AI Product Manager in Dublin. TCD MSc Computer Science, Distinction. 4 production AI systems, 10,000+ users, 80% ML efficiency gain at e2open, top 0.5% at Google Cloud Agentic AI Hackathon. No sponsorship required.",
   keywords: [
     "Product Manager Dublin",
     "AI Product Dublin",
@@ -35,16 +32,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Navina Ganapathy Amuthan | Product Manager & AI Engineer",
+    title: "Navina Ganapathy Amuthan | I ship AI people can trust",
     description:
-      "AI products from roadmap to production to audit. Product, data, consulting, and engineering in Dublin. No sponsorship required.",
+      "AI Product Manager in Dublin. Roadmap to production to audit: 4 production AI systems, 10,000+ users, 3 Fortune 500 clients. Trinity MSc, Distinction. No sponsorship required.",
     siteName: "Navina Ganapathy Amuthan",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Navina Ganapathy Amuthan | Product Manager & AI Engineer",
+    title: "Navina Ganapathy Amuthan | I ship AI people can trust",
     description:
-      "AI products from roadmap to production to audit. Product, data, consulting, and engineering in Dublin. No sponsorship required.",
+      "AI Product Manager in Dublin. Roadmap to production to audit: 4 production AI systems, 10,000+ users, 3 Fortune 500 clients. Trinity MSc, Distinction. No sponsorship required.",
   },
   robots: { index: true, follow: true },
 };
@@ -53,7 +50,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: personal.name,
-  jobTitle: ["Product Manager", "AI Engineer", "Software Engineer"],
+  jobTitle: ["AI Product Manager", "Solutions Engineer", "AI Strategy and Governance"],
   email: `mailto:${personal.email}`,
   url: siteUrl,
   address: { "@type": "PostalAddress", addressLocality: "Dublin", addressCountry: "IE" },
@@ -74,9 +71,11 @@ const jsonLd = {
   ],
 };
 
+export const viewport = { themeColor: "#F4F1EA" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${inter.variable}`}>
+    <html lang="en">
       <body className="font-body">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}

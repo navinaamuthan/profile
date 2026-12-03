@@ -1,82 +1,77 @@
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
-import { awards, type Award } from "@/data/awards";
+import { awards } from "@/data/awards";
+import { certifications } from "@/data/certifications";
 
-const isCompetition = (a: Award) =>
-  /winner|finalist/i.test(a.outcome) || /hackathon/i.test(a.title);
-
-/** Wins get the solid accent; everything else stays neutral. */
-const isWin = (a: Award) => /winner/i.test(a.outcome);
-
-function TrophyIcon() {
-  return (
-    <path d="M8 4h8v3a4 4 0 01-8 0V4zm-4 1h4m12 0h-4M4 5c0 3 2 4.5 4.4 4.9M20 5c0 3-2 4.5-4.4 4.9M12 11v4m-3 5h6m-5-5h4l1 5H8l1-5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  );
-}
-
-function PeopleIcon() {
-  return (
-    <path d="M9 11a3 3 0 100-6 3 3 0 000 6zm-5.5 8a5.5 5.5 0 0111 0M17 10a2.6 2.6 0 100-5.2M15.5 13.6c2.3.4 4 1.9 4.5 4.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  );
-}
-
-function Row({ a, icon }: { a: Award; icon: React.ReactNode }) {
-  return (
-    <div className="card flex items-start gap-4 p-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-paper text-accent">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
-          {icon}
-        </svg>
-      </span>
-      <div className="min-w-0">
-        <p className="text-base font-semibold leading-snug">{a.title}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span
-            className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
-              isWin(a) ? "bg-accent text-surface" : "bg-paper text-ink"
-            }`}
-          >
-            {a.outcome}
-          </span>
-          <span className="text-xs tabular-nums text-muted">{a.year}</span>
-          {a.scale ? <span className="text-xs text-muted">· {a.scale}</span> : null}
-        </div>
-      </div>
-    </div>
-  );
-}
+const isWin = (o: string) => /winner|top 0\.5/i.test(o);
 
 export default function Recognition() {
-  const competitions = awards.filter(isCompetition);
-  const roles = awards.filter((a) => !isCompetition(a));
-
+  const rank = (o: string) => (isWin(o) ? 0 : /finalist/i.test(o) ? 1 : 2);
+  const ranked = [...awards].sort((a, b) => rank(a.outcome) - rank(b.outcome));
   return (
-    <Section id="recognition" index="08" label="Recognition">
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
-        <div>
-          <Reveal>
-            <h3 className="font-display text-xl font-bold">Competitions</h3>
-          </Reveal>
-          <div className="mt-4 space-y-3">
-            {competitions.map((a, i) => (
-              <Reveal key={a.title} delay={Math.min(i * 50, 200)}>
-                <Row a={a} icon={<TrophyIcon />} />
-              </Reveal>
+    <Section
+      id="recognition"
+      index="07"
+      label="Recognition"
+      title={
+        <>
+          Competitions, community, <em className="italic text-accent">credentials.</em>
+        </>
+      }
+    >
+      <Reveal>
+        <table className="w-full border-t border-ink text-left">
+          <caption className="sr-only">Awards and leadership roles</caption>
+          <thead className="sr-only">
+            <tr>
+              <th>Year</th>
+              <th>Title</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ranked.map((a) => (
+              <tr key={a.title} className="group border-b border-line align-baseline">
+                <td className="label w-24 py-5 pr-4 !text-ink/60">{a.year}</td>
+                <td className="py-5 pr-6">
+                  <span className="font-display text-[1.2rem] font-medium leading-snug transition-colors group-hover:text-accent md:text-[1.35rem]">
+                    {a.title}
+                  </span>
+                  {a.scale ? <span className="mt-1 block text-[13px] text-muted">{a.scale}</span> : null}
+                </td>
+                <td className="py-5 text-right">
+                  <span
+                    className={`inline-block rounded-full px-3 py-1 text-[12.5px] font-semibold ${
+                      isWin(a.outcome) ? "bg-marigold text-ink" : "bg-accent/[0.08] text-accent"
+                    }`}
+                  >
+                    {a.outcome}
+                  </span>
+                </td>
+              </tr>
             ))}
-          </div>
-        </div>
-        <div>
-          <Reveal>
-            <h3 className="font-display text-xl font-bold">Leadership & community</h3>
-          </Reveal>
-          <div className="mt-4 space-y-3">
-            {roles.map((a, i) => (
-              <Reveal key={a.title} delay={Math.min(i * 50, 200)}>
-                <Row a={a} icon={<PeopleIcon />} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
+          </tbody>
+        </table>
+      </Reveal>
+
+      <div className="mt-14">
+        <p className="label" id="certifications">
+          Certifications
+        </p>
+        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((c) => (
+            <li key={c.id} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
+              {c.url ?? c.image ? (
+                <a href={c.url ?? c.image} target="_blank" rel="noopener noreferrer" className="link text-[15px] font-medium">
+                  {c.title}
+                </a>
+              ) : (
+                <span className="text-[15px] font-medium">{c.title}</span>
+              )}
+              <span className="label shrink-0 !text-[10.5px]">{c.issued}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

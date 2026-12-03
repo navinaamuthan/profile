@@ -109,6 +109,7 @@ export const projects: Project[] = [
       "Built at the Build for Ireland hackathon (OpenAI x Give(a)Go x Dogpatch Labs): an AI planner and grounding verifier that takes a government booklet and generates a household-specific emergency plan with citations. A built-in verifier caught planted faults in adversarial testing. Team of 4; led the pitch, built the AI planner and integration layer.",
     tech: ["Python", "OpenAI API", "RAG", "Adversarial Testing"],
     metrics: ["Build for Ireland hackathon", "Adversarial fault detection verified", "Team of 4"],
+    github: "https://github.com/navinaamuthan/ready72",
     lesson: "If the AI can't cite where it got the answer, the answer isn't safe to follow.",
   },
   {
@@ -144,7 +145,7 @@ export const projects: Project[] = [
     name: "Omdena Open Source Projects",
     tag: "Open Source ML",
     summary:
-      "Three distributed ML projects across global health, agriculture, and cost-of-living — each on a volunteer team spanning multiple countries.",
+      "Three distributed ML projects across global health, agriculture, and cost-of-living, each on a volunteer team spanning multiple countries.",
     problem:
       "Real-world ML problems in underserved communities rarely come with clean data, dedicated infrastructure, or co-located teams.",
     solution:

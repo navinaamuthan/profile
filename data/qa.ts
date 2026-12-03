@@ -30,7 +30,7 @@ const entries: Entry[] = [
   {
     keywords: ["e2open", "implementation", "supply", "chain", "fortune"],
     answer: {
-      text: "At e2open (Aug 2024 to Jul 2025) as Product Engineer (Implementation) on the Planning Suite she owned enterprise implementation and data pipelines for supply chain clients across 120+ countries. She improved ML model efficiency by 80% for three Fortune 500 clients, cut operational overhead 25% across 100,000+ records, and delivered financial dashboards used by client leadership.",
+      text: "At e2open (Sep 2024 to Jun 2025) as Product Engineer (Implementation) on the Planning Suite she owned enterprise implementation and data pipelines for supply chain clients across 120+ countries. She improved ML model efficiency by 80% for three Fortune 500 clients, cut delivery cycles 25% by fixing recurring production and data quality failures, and delivered financial dashboards used by client leadership.",
       links: [{ label: "Experience section", href: "#experience" }],
     },
   },

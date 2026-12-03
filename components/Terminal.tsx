@@ -40,7 +40,7 @@ export function TerminalWindow({
   };
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-navy shadow-2xl">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy shadow-2xl">
       <div className="flex items-center gap-4 border-b border-paper/10 px-4 py-2.5">
         {onClose ? (
           <button onClick={onClose} aria-label="Close" className="group flex gap-1.5">
@@ -133,7 +133,7 @@ export function TerminalWindow({
   );
 }
 
-/** Floating launcher for small screens; on desktop the terminal lives in the hero. */
+/** Floating "Ask Navi" launcher: a recruiter can question the record, and Navi only answers from it. */
 export default function Terminal() {
   const [open, setOpen] = useState(false);
 
@@ -145,15 +145,15 @@ export default function Terminal() {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="no-print">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="term-launcher fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 rounded-full bg-navy px-5 py-3 text-[13px] text-paper shadow-lg"
+        className="term-launcher fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-paper shadow-[0_16px_40px_-12px_rgba(11,22,34,0.6)] ring-1 ring-marigold/40 transition-transform hover:-translate-y-0.5"
         aria-expanded={open}
       >
-        <span className="font-mono text-accentSoft">&gt;_</span>
-        Ask about my work
-        <span className="cursor-blink font-mono" aria-hidden>
+        <span className="font-mono text-marigold">&gt;_</span>
+        {open ? "Close Navi" : "Ask Navi about me"}
+        <span className="cursor-blink font-mono text-marigold" aria-hidden>
           ▌
         </span>
       </button>

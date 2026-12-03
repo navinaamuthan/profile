@@ -2,6 +2,9 @@ export type Experience = {
   company: string;
   role: string;
   period: string;
+  location?: string;
+  /** Up to three headline numbers shown on the collapsed row. */
+  kpis?: string[];
   summary: string;
   points: string[];
   tools: string[];
@@ -12,12 +15,14 @@ export const experience: Experience[] = [
     company: "RetailCache (via ISCG)",
     role: "Project Lead",
     period: "Oct 2026 to Present",
+    location: "Dublin",
+    kpis: ["3 workstreams","Project Lead","Fashion retail"],
     summary:
       "Leading a fashion retail consulting engagement through the Irish Strategy Consulting Group, running three coordinated workstreams from research through to a market-facing deliverable.",
     points: [
       "Designed and executed customer sentiment research on satisfaction and attrition drivers for a fashion retail client",
       "Built a quantitative loss-based market sizing model to estimate addressable opportunity",
-      "Coordinating insights across three workstreams — sentiment research, market sizing, and a white paper — so findings flow into one cohesive deliverable",
+      "Coordinating insights across three workstreams (sentiment research, market sizing, and a white paper) so findings flow into one cohesive deliverable",
     ],
     tools: ["Market research", "Quantitative modelling", "Strategy", "Client delivery", "Data analysis"],
   },
@@ -25,6 +30,8 @@ export const experience: Experience[] = [
     company: "pS-Eau (LEWAP / UNESCO)",
     role: "Project Lead",
     period: "Feb 2026 to Apr 2026",
+    location: "Dublin · remote with Lebanon",
+    kpis: ["Scope 3 → 5 deliverables","Team of 5"],
     summary:
       "Led end-to-end delivery for a UNESCO-backed initiative supporting the Lebanese Water Actors Platform (LEWAP), owning scope, timeline, and stakeholder relationships independently.",
     points: [
@@ -38,12 +45,15 @@ export const experience: Experience[] = [
   {
     company: "e2open",
     role: "Product Engineer (Implementation), Planning Suite",
-    period: "Aug 2024 to Jul 2025",
+    period: "Sep 2024 to Jun 2025",
+    location: "Bangalore",
+    kpis: ["80% ML efficiency","25% faster delivery","120+ countries"],
     summary:
       "Owned enterprise systems implementation and data pipeline management for global supply chain clients spanning 120+ countries.",
     points: [
-      "Improved ML model efficiency by 80% by redesigning core planning logic for three Fortune 500 clients",
-      "Cut operational overhead 25% across 100,000+ records by building automation scripts across 6+ external logistics providers",
+      "Improved ML model efficiency by 80% for three Fortune 500 clients by finding performance bottlenecks and shipping targeted fixes with engineering",
+      "Cut delivery cycles 25% by resolving recurring production and data quality failures across 100,000+ records and 6+ external providers",
+      "Replaced hand re-keyed files with API-first REST integrations across 6+ providers, cutting manual provider-data effort by about 20%",
       "Delivered financial dashboards and reporting used by client leadership for revenue and cost tracking",
       "Worked at the intersection of enterprise SaaS delivery and data engineering, translating operational processes into scalable pipelines",
     ],
@@ -60,6 +70,8 @@ export const experience: Experience[] = [
     company: "White House India",
     role: "Business Analyst",
     period: "Jan 2024 to Aug 2024",
+    location: "Chennai",
+    kpis: ["Production & inventory analytics"],
     summary:
       "Owned end-to-end business analysis on-site in Chennai, turning production, inventory, and demand data into recommendations for planning and operations teams.",
     points: [
@@ -75,6 +87,8 @@ export const experience: Experience[] = [
     company: "iQube Innovation Center",
     role: "Product Manager, AI/ML Team",
     period: "Feb 2021 to Dec 2023",
+    location: "Coimbatore",
+    kpis: ["10,000+ users","€110K revenue","CSAT 3.2 → 4.6"],
     summary:
       "Owned product vision and roadmap for four production AI systems used by 10,000+ people, leading a cross-functional team of 12+ engineers and researchers from discovery to launch.",
     points: [
@@ -88,7 +102,9 @@ export const experience: Experience[] = [
   {
     company: "Indian Institute of Technology Madras",
     role: "Summer Research Intern",
-    period: "Jun 2023 to Aug 2023",
+    period: "May 2023 to Jul 2023",
+    location: "Chennai",
+    kpis: ["92% accuracy"],
     summary:
       "Applied ensemble machine learning methods to real-world behavioural datasets under academic supervision.",
     points: [
@@ -101,12 +117,12 @@ export const experience: Experience[] = [
     company: "Samsung R&D Institute India",
     role: "Generative AI and Data, Research Intern",
     period: "Nov 2022 to Apr 2023",
+    kpis: ["65% faster algorithm"],
     summary:
       "Combined LLM engineering with systems-level optimisation inside Samsung's research infrastructure.",
     points: [
-      "Engineered a generative AI chatbot from architecture and prompt design through deployment",
+      "Engineered a generative AI chatbot from architecture and prompt design through deployment, improving production Python algorithm performance by 65%",
       "Built a pipeline to optimise energy efficiency for code execution, reducing the computational cost of production workloads",
-      "Improved production Python algorithm performance by 65%",
       "Built real-time performance monitoring dashboards adopted for operational visibility",
     ],
     tools: ["Python", "Generative AI", "Software development", "Monitoring"],
@@ -114,7 +130,9 @@ export const experience: Experience[] = [
   {
     company: "Omdena",
     role: "ML Engineer",
-    period: "Oct 2022 to Mar 2023",
+    period: "Nov 2022 to Mar 2023",
+    location: "Remote",
+    kpis: ["15% lower latency","+10% accuracy"],
     summary:
       "Machine learning engineer across Omdena chapters, contributing to a Lublin cost-of-living chatbot and a funded open-source project classifying fake news in a Mongolian political context.",
     points: [
