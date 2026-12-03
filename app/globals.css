@@ -303,3 +303,69 @@ a.underline-grow:hover {
 .sh-clip {
   overflow: hidden;
 }
+
+/* ---------- depth: pointer-driven tilt and a light that follows it ---------- */
+
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--out);
+  will-change: transform;
+  height: 100%;
+}
+.tilt-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.tilt-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--out);
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.5),
+    transparent 55%
+  );
+}
+.tilt:hover .tilt-sheen::after {
+  opacity: 1;
+}
+.on-panel .tilt-sheen::after {
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 226, 74, 0.14),
+    transparent 55%
+  );
+}
+
+/* a slow drift across the dark panels, so they read as live surfaces */
+@keyframes drift {
+  to {
+    background-position: 28px 28px;
+  }
+}
+.console-grid {
+  animation: drift 9s linear infinite;
+}
+
+/* chip language, reused everywhere now that the toolkit proved it */
+.tile {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ink);
+  padding: 5px 10px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.tile-quiet {
+  border-color: var(--stone);
+  color: var(--slate);
+  font-weight: 500;
+}
+.on-panel .tile-quiet {
+  border-color: rgba(250, 250, 248, 0.22);
+  color: rgba(250, 250, 248, 0.75);
+}

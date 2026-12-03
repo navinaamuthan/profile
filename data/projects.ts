@@ -142,16 +142,51 @@ export const projects: Project[] = [
     github: "https://github.com/navinaamuthan/Post-Partum-Depression-Analysis",
   },
   {
-    name: "Omdena Open Source Projects",
-    tag: "Open Source ML",
-    summary:
-      "Three distributed ML projects across global health, agriculture, and cost-of-living, each on a volunteer team spanning multiple countries.",
+    name: "Omdena Lublin",
+    tag: "Open Source ML, Conversational AI",
+    summary: "A cost-of-living chatbot for Lublin, built with a distributed volunteer team.",
     problem:
-      "Real-world ML problems in underserved communities rarely come with clean data, dedicated infrastructure, or co-located teams.",
+      "People arriving in Lublin had no straight answer on what living there actually costs, and the data that existed was scattered across sources nobody reads.",
     solution:
-      "Contributed as ML Engineer across three Omdena chapters: autism prediction in toddlers (health screening models where a false negative is a missed child), sustainable farming AI for smallholders in Kano State, Nigeria, and a cost-of-living chatbot for Lublin, Poland. Each project ran on a distributed global volunteer team turning messy data into usable models for a real community.",
-    tech: ["Python", "scikit-learn", "NLP", "ML", "Remote Collaboration"],
-    metrics: ["3 projects", "3 countries", "Recommendation for high performance"],
+      "Led the ML work on a conversational assistant answering cost-of-living questions from collected financial data, shipped to more than 500 users by a volunteer team spread across several countries.",
+    tech: ["Python", "NLP", "Conversational AI", "Data collection"],
+    metrics: ["500+ users", "ML lead", "Distributed team"],
+    lesson: "Define the interfaces between people as carefully as the ones between services.",
+  },
+  {
+    name: "Omdena Mongolia",
+    tag: "Open Source ML, Misinformation",
+    summary: "A funded project classifying fake news in a Mongolian political context.",
+    problem:
+      "Misinformation detection research is dominated by English. A Mongolian political context had almost no usable training material.",
+    solution:
+      "Lead ML engineer on a funded open-source build: ranked GPT-4 Turbo rationale embeddings with Pinecone to cut latency, and fine-tuned the small language model ComprehendIt on Hugging Face using web-scraped Mongolian rationales.",
+    tech: ["Python", "Pinecone", "Hugging Face", "GPT-4 Turbo", "Fine-tuning"],
+    metrics: ["15% lower latency", "+10% accuracy", "Lead ML engineer"],
+    lesson: "In a low-resource language the data work is the whole job.",
+  },
+  {
+    name: "Omdena Autism Screening",
+    tag: "Open Source ML, Health",
+    summary: "Early screening models for autism in toddlers, where a false negative is a missed child.",
+    problem:
+      "Screening models in paediatric health are judged on accuracy, but the two kinds of error are not equal: a missed child costs years.",
+    solution:
+      "Contributed as ML engineer to a distributed team building autism prediction models for toddlers, working on messy real-world screening data without dedicated infrastructure.",
+    tech: ["Python", "scikit-learn", "Classification", "Remote collaboration"],
+    metrics: ["Paediatric screening data", "Volunteer ML team"],
+    lesson: "Pick which error you can live with before you pick the model.",
+  },
+  {
+    name: "Omdena Kano State",
+    tag: "Open Source ML, Agriculture",
+    summary: "Sustainable farming AI for smallholder farmers in Kano State, Nigeria.",
+    problem:
+      "Smallholder farmers rarely get tooling built for their conditions, their crops or their data, because the data mostly does not exist yet.",
+    solution:
+      "Worked with data collection and ML teams to curate datasets and build pipelines for a sustainable farming model, on a global volunteer team.",
+    tech: ["Python", "ML pipelines", "Data curation", "Remote collaboration"],
+    metrics: ["Smallholder focus", "Global volunteer team"],
     lesson: "You write everything for strangers, because the next contributor is one.",
   },
 ];

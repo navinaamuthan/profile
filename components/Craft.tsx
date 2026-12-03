@@ -1,6 +1,8 @@
 import Image from "next/image";
 import SectionHead from "@/components/SectionHead";
 import { principles, journey } from "@/data/principles";
+
+const tints = ["#FFE24A", "#8FD8C6", "#9DB6D3", "#FFE24A", "#8FD8C6", "#9DB6D3"];
 import { personal } from "@/data/personal";
 
 export default function Craft() {
@@ -13,11 +15,18 @@ export default function Craft() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-16">
           <ol className="grid border-t border-ink sm:grid-cols-2">
-            {principles.map((p) => (
+            {principles.map((p, i) => (
               <li key={p.title} className="row py-5 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7">
-                <h3 className="text-[1.2rem]">{p.title}</h3>
-                <p className="mt-1.5 text-small leading-relaxed text-slate">{p.body}</p>
-                <p className="ident mt-2">{p.proof}</p>
+                <h3 className="flex items-start gap-2.5 text-[1.2rem]">
+                  <span
+                    aria-hidden
+                    className="mt-[0.45em] h-3 w-3 shrink-0 border border-ink"
+                    style={{ background: tints[i % tints.length] }}
+                  />
+                  {p.title}
+                </h3>
+                <p className="ml-[1.4rem] mt-1.5 text-small leading-relaxed text-slate">{p.body}</p>
+                <p className="ident ml-[1.4rem] mt-2">{p.proof}</p>
               </li>
             ))}
           </ol>

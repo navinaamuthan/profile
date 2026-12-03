@@ -10,10 +10,12 @@ export default function SectionHead({
   title,
   standfirst,
   aside,
+  dark = false,
 }: {
   title: string;
   standfirst?: string;
   aside?: React.ReactNode;
+  dark?: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
 
@@ -44,11 +46,13 @@ export default function SectionHead({
   return (
     <header
       ref={root}
-      className="rule-top grid gap-6 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16"
+      className={`grid gap-6 border-t pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16 ${
+        dark ? "border-paper/30" : "border-ink"
+      }`}
     >
       <h2 className="sh-clip max-w-3xl text-[clamp(2.1rem,5vw,4rem)]">{title}</h2>
       <div className="lg:pt-2">
-        {standfirst ? <p className="max-w-read text-base text-slate">{standfirst}</p> : null}
+        {standfirst ? <p className={`max-w-read text-base ${dark ? "text-paper/65" : "text-slate"}`}>{standfirst}</p> : null}
         {aside}
       </div>
     </header>

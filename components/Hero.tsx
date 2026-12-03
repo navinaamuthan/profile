@@ -5,8 +5,22 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { personal } from "@/data/personal";
+import Tilt from "@/components/Tilt";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /** The four facts a Dublin recruiter checks first. The marked phrase is the operative one. */
+const jump: [string, string, string][] = [
+  ["01", "fit", "What I fit"],
+  ["02", "console", "Risk console"],
+  ["03", "experience", "Work history"],
+  ["04", "toolkit", "Toolkit"],
+  ["05", "work", "Projects"],
+  ["06", "craft", "How I work"],
+  ["07", "notes", "Writing"],
+  ["08", "record", "Mentions"],
+  ["09", "contact", "Contact"],
+];
+
 const facts: { lead: string; mark: string }[] = [
   { lead: "MSc Computer Science, Trinity College Dublin", mark: "Distinction" },
   { lead: "Based in", mark: "Dublin" },
@@ -34,7 +48,15 @@ export default function Hero() {
             document
               .querySelectorAll<HTMLElement>(".fact-mark")
               .forEach((el, i) => setTimeout(() => el.classList.add("is-marked"), i * 110));
-          }, 1.2);
+          }, 1.2)
+          .from(".hero-jump li", { opacity: 0, y: 10, duration: 0.5, stagger: 0.035 }, 1.3);
+
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(".hero-plate-wrap", {
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.6 },
+        });
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         document.querySelector(".hero-mark")?.classList.add("is-marked");
@@ -90,8 +112,8 @@ export default function Hero() {
 
           {/* The portrait sits on a printed registration offset: a block of the
               signal colour, slightly out of alignment behind the plate. */}
-          <figure className="mx-auto w-full max-w-[19rem] lg:mx-0 lg:max-w-none">
-            <div className="relative">
+          <figure className="hero-plate-wrap mx-auto w-full max-w-[19rem] lg:mx-0 lg:max-w-none">
+            <Tilt max={6} lift={10} className="relative">
               <span
                 aria-hidden
                 className="hero-swatch absolute inset-0 translate-x-[18px] translate-y-[18px] bg-mark"
@@ -105,7 +127,8 @@ export default function Hero() {
                 sizes="(min-width: 1024px) 336px, 76vw"
                 className="hero-plate relative block w-full border border-ink object-cover"
               />
-            </div>
+              <span aria-hidden className="tilt-sheen absolute inset-0" />
+            </Tilt>
             <figcaption className="ident mt-5 flex items-baseline justify-between gap-3">
               <span>Navina Ganapathy Amuthan</span>
               <span>Dublin</span>
@@ -126,6 +149,22 @@ export default function Hero() {
             </li>
           ))}
         </ul>
+
+        <nav className="hero-jump mt-3" aria-label="Everything on this page">
+          <ul className="grid gap-px bg-stone sm:grid-cols-3">
+            {jump.map(([n, id, label]) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="group flex items-baseline gap-2.5 bg-paper px-4 py-3 transition-colors hover:bg-mark"
+                >
+                  <span className="ident group-hover:!text-ink">{n}</span>
+                  <span className="text-small font-semibold">{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

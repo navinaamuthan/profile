@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import SectionHead from "@/components/SectionHead";
+import Tilt from "@/components/Tilt";
 import { awards } from "@/data/awards";
 import { certifications } from "@/data/certifications";
 
@@ -28,18 +29,22 @@ export default function Ledger() {
             return (
               <motion.li
                 key={a.title}
+                className={win && headline ? "lg:col-span-2" : undefined}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.45), ease }}
-                className={`group flex flex-col justify-between p-4 transition-transform duration-300 hover:-translate-y-1 ${
-                  win
-                    ? `bg-mark ${headline ? "lg:col-span-2" : ""}`
-                    : fin
-                      ? "border border-ink bg-paper"
-                      : "border border-stone bg-paper"
-                }`}
               >
+                <Tilt max={6} lift={8}>
+                  <div
+                    className={`tilt-sheen group flex h-full flex-col justify-between p-4 ${
+                      win
+                        ? "bg-mark shadow-[0_18px_40px_-28px_rgba(0,0,0,0.8)]"
+                        : fin
+                          ? "border border-ink bg-paper"
+                          : "border border-stone bg-paper"
+                    }`}
+                  >
                 <div className="flex items-start justify-between gap-3">
                   <p
                     className={`font-display font-bold leading-tight tracking-tight ${
@@ -54,12 +59,14 @@ export default function Ledger() {
                   <p className={`font-semibold ${win ? "text-base" : "text-small"}`}>{a.outcome}</p>
                   {a.scale ? <p className="mt-0.5 text-small text-slate">{a.scale}</p> : null}
                 </div>
-                <span
-                  aria-hidden
-                  className={`mt-3 block h-[3px] origin-left transition-transform duration-300 group-hover:scale-x-100 ${
-                    win ? "bg-ink scale-x-100" : fin ? "bg-ink scale-x-0" : "bg-stone scale-x-0"
-                  }`}
-                />
+                    <span
+                      aria-hidden
+                      className={`mt-3 block h-[3px] origin-left transition-transform duration-300 group-hover:scale-x-100 ${
+                        win ? "scale-x-100 bg-ink" : fin ? "scale-x-0 bg-ink" : "scale-x-0 bg-stone"
+                      }`}
+                    />
+                  </div>
+                </Tilt>
               </motion.li>
             );
           })}

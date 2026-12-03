@@ -29,8 +29,14 @@ export default function FieldNotes() {
             const isOpen = open === a.title;
             return (
               <li key={a.title} className="row py-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-                  <p className="ident">{a.tags.join("  /  ")}</p>
+                <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {a.tags.map((t) => (
+                      <li key={t} className="tile tile-quiet">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="ident">
                     {a.date}, {a.readingTime}
                   </p>
