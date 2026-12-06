@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 
 const marks = [
-  ["top", "Start"],
-  ["fit", "Fit"],
-  ["console", "Console"],
+  ["top", "Home"],
   ["experience", "Work history"],
-  ["toolkit", "Toolkit"],
   ["work", "Projects"],
+  ["toolkit", "Skills"],
+  ["record", "Track record"],
+  ["fit", "What I fit"],
   ["craft", "How I work"],
   ["notes", "Writing"],
-  ["record", "Mentions"],
+  ["console", "Risk console"],
+  ["gallery", "Gallery"],
   ["contact", "Contact"],
 ];
 

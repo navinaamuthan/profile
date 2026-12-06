@@ -11,8 +11,8 @@ const X0 = 2021;
 const X1 = 2027.05;
 const W = 1000;
 const PLOT = 862;
-const ROW = 30;
-const GAP = 8;
+const ROW = 26;
+const GAP = 6;
 const TOP = 26;
 const LEFT = 0;
 

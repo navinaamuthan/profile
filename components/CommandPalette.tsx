@@ -23,14 +23,16 @@ export default function CommandPalette() {
 
   const actions: Action[] = useMemo(() => {
     const nav: Action[] = [
+      ["Home", "#top"],
+      ["Work history", "#experience"],
+      ["Projects", "#work"],
+      ["Skills", "#toolkit"],
+      ["Track record", "#record"],
       ["What I fit", "#fit"],
+      ["How I work", "#craft"],
+      ["Writing", "#notes"],
       ["Risk console", "#console"],
-      ["Experience", "#experience"],
-      ["Toolkit", "#toolkit"],
-      ["Work", "#work"],
-      ["How I think", "#craft"],
-      ["Field notes", "#notes"],
-      ["Record", "#record"],
+      ["Gallery", "#gallery"],
       ["Contact", "#contact"],
     ].map(([label, hash]) => ({
       id: `nav${hash}`,

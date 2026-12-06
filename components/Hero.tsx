@@ -10,15 +10,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /** The four facts a Dublin recruiter checks first. The marked phrase is the operative one. */
 const jump: [string, string, string][] = [
-  ["01", "fit", "What I fit"],
-  ["02", "console", "Risk console"],
-  ["03", "experience", "Work history"],
-  ["04", "toolkit", "Toolkit"],
-  ["05", "work", "Projects"],
+  ["01", "experience", "Work history"],
+  ["02", "work", "Projects"],
+  ["03", "toolkit", "Skills"],
+  ["04", "record", "Track record"],
+  ["05", "fit", "What I fit"],
   ["06", "craft", "How I work"],
   ["07", "notes", "Writing"],
-  ["08", "record", "Mentions"],
-  ["09", "contact", "Contact"],
+  ["08", "console", "Risk console"],
+  ["09", "gallery", "Gallery"],
+  ["10", "contact", "Contact"],
 ];
 
 const facts: { lead: string; mark: string }[] = [
@@ -78,7 +79,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" ref={root} className="px-5 pb-14 pt-24 md:px-8 lg:pb-16 lg:pt-32">
+    <section id="top" ref={root} className="px-5 pb-12 pt-24 md:px-8 lg:pb-14 lg:pt-28">
       <div className="mx-auto max-w-page">
         <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-16">
           <div>
@@ -98,8 +99,8 @@ export default function Hero() {
             </p>
 
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-3">
-              <a href="#console" className="btn btn-solid">
-                Try the thing I do
+              <a href="#experience" className="btn btn-solid">
+                See my work history
               </a>
               <a href={personal.resumeUrl} className="btn btn-line">
                 Download CV
@@ -151,7 +152,7 @@ export default function Hero() {
         </ul>
 
         <nav className="hero-jump mt-3" aria-label="Everything on this page">
-          <ul className="grid gap-px bg-stone sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-px bg-stone sm:grid-cols-5">
             {jump.map(([n, id, label]) => (
               <li key={id}>
                 <a

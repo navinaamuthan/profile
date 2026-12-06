@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import RoleFit from "@/components/RoleFit";
 import ConsoleSection from "@/components/ConsoleSection";
+import Gallery from "@/components/Gallery";
 import Experience from "@/components/Experience";
 import Toolkit from "@/components/Toolkit";
 import Work from "@/components/Work";
@@ -22,14 +23,15 @@ export default function Home() {
       <ScrollRail />
       <main>
         <Hero />
-        <RoleFit />
-        <ConsoleSection />
         <Experience />
-        <Toolkit />
         <Work />
+        <Toolkit />
+        <Ledger />
+        <RoleFit />
         <Craft />
         <FieldNotes />
-        <Ledger />
+        <ConsoleSection />
+        <Gallery />
       </main>
       <Colophon />
       <CommandPalette />

@@ -53,7 +53,7 @@ export default function Toolkit() {
     <section id="toolkit" className="px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="What I use"
+          title="Skills"
           standfirst="These all carry a receipt. Hover one to see where it came from."
           aside={
             <div className="mt-5">

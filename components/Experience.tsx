@@ -13,7 +13,7 @@ export default function Experience() {
     <section id="experience" className="px-5 py-14 md:px-8 lg:py-18">
       <div className="mx-auto max-w-page">
         <SectionHead
-          title="Where I have worked"
+          title="Work history"
           standfirst="Click any bar to open that role."
         />
 
@@ -37,7 +37,7 @@ export default function Experience() {
                 <h3>
                   <button
                     type="button"
-                    className="exp-row group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-2 py-6 text-left md:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,16rem)_auto]"
+                    className="exp-row group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-2 py-4 text-left md:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,16rem)_auto]"
                     aria-expanded={isOpen}
                     onClick={() => setOpen(isOpen ? null : id)}
                   >
