@@ -15,7 +15,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-50 border-b border-ink bg-paper/92 backdrop-blur">
+      <header className="no-print sticky top-0 z-50 border-b border-ink bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-page items-center gap-5 px-5 md:px-8">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Home">
             <span className="flex h-8 w-8 items-center justify-center border border-ink bg-mark font-display text-[15px] font-bold transition-transform group-hover:-rotate-6">

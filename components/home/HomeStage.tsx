@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import Bento from "@/components/home/Bento";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Story from "@/components/story/Story";
+import HomeNav from "@/components/story/HomeNav";
+import StoryHero from "@/components/story/StoryHero";
 
 type Phase = "boot" | "intro" | "live";
 const SCALE = 0.58; // the screen's size relative to the viewport while the lid opens
@@ -28,6 +31,16 @@ export default function HomeStage() {
     setVp({ w: window.innerWidth, h: window.innerHeight });
     setPhase(big && !calm && !seen ? "intro" : "live");
   }, []);
+
+  useEffect(() => {
+    if (phase === "intro") {
+      window.scrollTo(0, 0);
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      document.documentElement.style.overflow = "";
+    }
+    if (phase === "live") requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [phase]);
 
   const finish = () => {
     try {
@@ -73,7 +86,7 @@ export default function HomeStage() {
   return (
     <>
       <div className={phase === "live" ? "" : "invisible"}>
-        <Bento />
+        <Story />
       </div>
 
       {phase === "intro" && (
@@ -99,8 +112,12 @@ export default function HomeStage() {
             >
               <span className="absolute left-1/2 top-[5px] h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-white/20" />
               <div className="absolute overflow-hidden bg-black" style={{ left: bezel, top: bezel, width: sw, height: sh }}>
-                <div style={{ width: vp.w, height: vp.h, transform: `scale(${SCALE})`, transformOrigin: "0 0" }}>
-                  <Bento preview />
+                <div
+                  className="relative overflow-hidden bg-paper"
+                  style={{ width: vp.w, height: vp.h, transform: `scale(${SCALE})`, transformOrigin: "0 0" }}
+                >
+                  <HomeNav fixed={false} />
+                  <StoryHero preview />
                 </div>
                 <div className="screen-off absolute inset-0 bg-black" />
                 <div className="boot-line absolute left-[20%] right-[20%] top-1/2 h-[2px] origin-center bg-mark" />
