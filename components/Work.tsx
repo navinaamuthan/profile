@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import SectionHead from "@/components/SectionHead";
 import { projects, type Project } from "@/data/projects";
@@ -23,6 +23,20 @@ export default function Work() {
   const all = [...deep, ...rest];
 
   const [name, setName] = useState(all[0].name);
+
+  useEffect(() => {
+    const pickFromHash = () => {
+      const hit = all.find((x) => `#${projectId(x.name)}` === window.location.hash);
+      if (hit) {
+        setName(hit.name);
+        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    pickFromHash();
+    window.addEventListener("hashchange", pickFromHash);
+    return () => window.removeEventListener("hashchange", pickFromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [view, setView] = useState<View>("product");
   const p: Project = all.find((x) => x.name === name) ?? all[0];
   const Schematic = schematics[p.name] as (() => JSX.Element) | undefined;

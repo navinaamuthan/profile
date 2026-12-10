@@ -9,6 +9,7 @@ import { skillToCerts } from "@/data/certifications";
 import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { projectId } from "@/lib/slug";
+import { useRouter } from "next/navigation";
 
 const tint: Record<string, string> = {
   product: "#FFE24A",
@@ -24,6 +25,7 @@ const norm = (v: string) => v.toLowerCase().replace(/[^a-z]/g, "");
 export default function Toolkit() {
   const [readout, setReadout] = useState<{ name: string; where: string } | null>(null);
   const [only, setOnly] = useState(true);
+  const router = useRouter();
 
   const roleUse = useMemo(() => {
     const pairs: [string, string][] = [];
@@ -43,7 +45,7 @@ export default function Toolkit() {
   const jump = (names?: string[]) => {
     if (!names?.length) return;
     const t = projects.find((p) => p.name === names[0]);
-    if (t) document.getElementById(projectId(t.name))?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (t) router.push(`/projects#${projectId(t.name)}`);
   };
 
   const total = skillCategories.reduce((n, c) => n + c.skills.length, 0);

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import LocalTime from "@/components/LocalTime";
 import { personal } from "@/data/personal";
-import GraphWriter from "@/components/GraphWriter";
 
 function CopyField({ label, value, href }: { label: string; value: string; href: string }) {
   const [copied, setCopied] = useState(false);
@@ -92,11 +91,7 @@ export default function Colophon() {
           </div>
         </div>
 
-        <div className="mt-16">
-          <GraphWriter />
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-paper/15 pt-6">
+        <div className="mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-paper/15 pt-6">
           <p className="max-w-[58ch] text-small text-paper/45">
             Built by hand in Next.js and TypeScript, typeset in Bricolage Grotesque and IBM Plex, and
             animated with GSAP. The risk console classifies against Regulation 2024/1689.

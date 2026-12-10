@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import SectionHead from "@/components/SectionHead";
 import { gallery, type Shot } from "@/data/gallery";
 import { projectId } from "@/lib/slug";
+import { useRouter } from "next/navigation";
 
 const tags = ["All", "Hackathons", "Awards", "Consulting", "Events"] as const;
 const tint: Record<Shot["tag"], string> = {
@@ -21,6 +22,7 @@ export const awardSlug = (t: string) => "award-" + t.toLowerCase().replace(/[^a-
 export default function Gallery() {
   const [tag, setTag] = useState<(typeof tags)[number]>("All");
   const [open, setOpen] = useState<number | null>(null);
+  const router = useRouter();
   const shown = useMemo(() => (tag === "All" ? gallery : gallery.filter((g) => g.tag === tag)), [tag]);
 
   const openById = useCallback((id: string) => {
@@ -28,6 +30,12 @@ export default function Gallery() {
     const i = gallery.findIndex((g) => g.id === id);
     if (i >= 0) setOpen(i);
   }, []);
+
+  // a link like /gallery#shot-agentic-ai-day opens that photo
+  useEffect(() => {
+    const h = window.location.hash;
+    if (h.startsWith("#shot-")) openById(h.slice(6));
+  }, [openById]);
 
   // the track record can ask for a photo
   useEffect(() => {
@@ -51,9 +59,9 @@ export default function Gallery() {
     };
   }, [open]);
 
-  const go = (hash: string) => {
+  const go = (path: string) => {
     setOpen(null);
-    setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    router.push(path);
   };
 
   const cur = open === null ? null : gallery[open];
@@ -169,12 +177,12 @@ export default function Gallery() {
                 </span>
                 <span className="flex flex-wrap gap-2">
                   {cur.award && (
-                    <button className="tile border-paper/40 text-paper hover:bg-mark hover:text-ink" onClick={() => go(`#${awardSlug(cur.award!)}`)}>
+                    <button className="tile border-paper/40 text-paper hover:bg-mark hover:text-ink" onClick={() => go(`/record#${awardSlug(cur.award!)}`)}>
                       In the track record
                     </button>
                   )}
                   {cur.project && (
-                    <button className="tile border-paper/40 text-paper hover:bg-mark hover:text-ink" onClick={() => go(`#${projectId(cur.project!)}`)}>
+                    <button className="tile border-paper/40 text-paper hover:bg-mark hover:text-ink" onClick={() => go(`/projects#${projectId(cur.project!)}`)}>
                       See {cur.project}
                     </button>
                   )}

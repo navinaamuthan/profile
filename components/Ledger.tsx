@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
 import SectionHead from "@/components/SectionHead";
 import Tilt from "@/components/Tilt";
@@ -17,8 +18,8 @@ function PhotoStack({ title }: { title: string }) {
   const shots = gallery.filter((g) => g.award === title).slice(0, 3);
   if (!shots.length) return null;
   return (
-    <button
-      onClick={() => window.dispatchEvent(new CustomEvent("gallery-open", { detail: shots[0].id }))}
+    <Link
+      href={`/gallery#shot-${shots[0].id}`}
       className="group/stack relative mt-4 flex h-14 items-center gap-3 text-left"
       aria-label={`See ${shots.length} photo${shots.length > 1 ? "s" : ""} from ${title}`}
     >
@@ -40,7 +41,7 @@ function PhotoStack({ title }: { title: string }) {
       <span className="text-[12.5px] font-semibold underline-grow">
         {shots.length} photo{shots.length > 1 ? "s" : ""}
       </span>
-    </button>
+    </Link>
   );
 }
 

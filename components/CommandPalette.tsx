@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { personal } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { projectId } from "@/lib/slug";
+import { pages } from "@/data/pages";
+import { useRouter } from "next/navigation";
 
 type Action = { id: string; label: string; group: string; hint?: string; run: () => void };
 
@@ -16,29 +18,21 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const go = useCallback((hash: string) => {
-    setOpen(false);
-    document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
+  const router = useRouter();
+  const go = useCallback(
+    (path: string) => {
+      setOpen(false);
+      router.push(path);
+    },
+    [router]
+  );
 
   const actions: Action[] = useMemo(() => {
-    const nav: Action[] = [
-      ["Home", "#top"],
-      ["Work history", "#experience"],
-      ["Projects", "#work"],
-      ["Skills", "#toolkit"],
-      ["Track record", "#record"],
-      ["What I fit", "#fit"],
-      ["How I work", "#craft"],
-      ["Writing", "#notes"],
-      ["Risk console", "#console"],
-      ["Gallery", "#gallery"],
-      ["Contact", "#contact"],
-    ].map(([label, hash]) => ({
-      id: `nav${hash}`,
-      label: label as string,
+    const nav: Action[] = [{ href: "/", label: "Home" }, ...pages, { href: "/about#craft", label: "How I work" }, { href: "/about#fit", label: "What I fit" }].map((p) => ({
+      id: `nav-${p.href}`,
+      label: p.label,
       group: "Go to",
-      run: () => go(hash as string),
+      run: () => go(p.href),
     }));
 
     const work: Action[] = projects.map((p) => ({
@@ -46,7 +40,7 @@ export default function CommandPalette() {
       label: p.name,
       group: "Open work",
       hint: p.tag,
-      run: () => go(`#${projectId(p.name)}`),
+      run: () => go(`/projects#${projectId(p.name)}`),
     }));
 
     const doAction: Action[] = [

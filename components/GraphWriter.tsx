@@ -34,7 +34,7 @@ const dateOf = (c: number, r: number) => {
 };
 const fmt = (d: Date) => d.toLocaleDateString("en-IE", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-export default function GraphWriter() {
+export default function GraphWriter({ compact = false }: { compact?: boolean }) {
   const [text, setText] = useState("NAVINA");
   const rows = useMemo(() => render(text), [text]);
   const width = rows?.[0].length ?? 0;
@@ -66,22 +66,26 @@ export default function GraphWriter() {
   }, []);
 
   return (
-    <div className="border border-paper/20 bg-paper/[0.03] p-5 lg:p-7">
+    <div className={compact ? "flex h-full flex-col" : "border border-paper/20 bg-paper/[0.03] p-5 lg:p-7"}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-display text-[1.6rem] font-bold leading-tight text-paper">Write on my graph</p>
-          <p className="mt-1 max-w-[52ch] text-small text-paper/60">
-            Type something and it draws the way GitHub fills a contribution graph, one square a day.
+          <p className={`font-display font-bold leading-tight text-paper ${compact ? "text-[1.15rem]" : "text-[1.6rem]"}`}>
+            Write on my graph
           </p>
+          {!compact && (
+            <p className="mt-1 max-w-[52ch] text-small text-paper/60">
+              Type something and it draws the way GitHub fills a contribution graph, one square a day.
+            </p>
+          )}
         </div>
         <p className="ident !text-paper/50">
           {fits ? `${count} squares lit in ${YEAR}` : "Too wide for one year. Try fewer letters."}
         </p>
       </div>
 
-      <div className="mt-5 overflow-x-auto pb-1">
-        <div className="min-w-[640px]">
-          <div className="relative ml-8 h-4">
+      <div className={compact ? "mt-2 flex-1" : "mt-5 overflow-x-auto pb-1"}>
+        <div className={compact ? "" : "min-w-[640px]"}>
+          <div className={`relative ml-8 h-4 ${compact ? "hidden" : ""}`}>
             {monthCols.map(({ c, m }) => (
               <span
                 key={m}
@@ -93,7 +97,7 @@ export default function GraphWriter() {
             ))}
           </div>
           <div className="flex gap-2">
-            <div className="ident flex w-6 shrink-0 flex-col justify-between py-[2px] !text-[10px] !text-paper/40">
+            <div className={`ident w-6 shrink-0 flex-col justify-between py-[2px] !text-[10px] !text-paper/40 ${compact ? "hidden" : "flex"}`}>
               {["", "Mon", "", "Wed", "", "Fri", ""].map((d, i) => (
                 <span key={i} className="leading-none">
                   {d}
@@ -101,7 +105,7 @@ export default function GraphWriter() {
               ))}
             </div>
             <div
-              className="grid flex-1 gap-[3px]"
+              className={`grid flex-1 ${compact ? "gap-[2px]" : "gap-[3px]"}`}
               style={{ gridTemplateRows: `repeat(${ROWS}, 1fr)`, gridAutoFlow: "column", gridAutoColumns: "1fr" }}
               role="img"
               aria-label={fits ? `A contribution graph spelling ${text}` : "An empty contribution graph"}
@@ -128,7 +132,7 @@ export default function GraphWriter() {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className={`flex flex-wrap items-center gap-2 ${compact ? "mt-2.5" : "mt-5"}`}>
         <label className="sr-only" htmlFor="graph-text">
           Text to draw
         </label>
@@ -138,9 +142,9 @@ export default function GraphWriter() {
           maxLength={14}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type a word"
-          className="w-48 border border-paper/30 bg-transparent px-3 py-2 font-mono text-small text-paper outline-none placeholder:text-paper/35 focus:border-mark"
+          className={`${compact ? "w-32 py-1.5" : "w-48 py-2"} border border-paper/30 bg-transparent px-3 font-mono text-small text-paper outline-none placeholder:text-paper/35 focus:border-mark`}
         />
-        {presets.map((p) => (
+        {(compact ? presets.slice(0, 3) : presets).map((p) => (
           <button
             key={p}
             onClick={() => setText(p)}
@@ -153,12 +157,12 @@ export default function GraphWriter() {
           href={personal.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto text-small font-semibold text-paper/70 underline-grow hover:text-mark"
+          className={`ml-auto text-small font-semibold text-paper/70 underline-grow hover:text-mark ${compact ? "hidden xl:inline" : ""}`}
         >
           See my real graph on GitHub
         </a>
       </div>
-      <p className="mt-3 text-micro text-paper/35">
+      <p className={`mt-3 text-micro text-paper/35 ${compact ? "hidden" : ""}`}>
         Pixel font from{" "}
         <a href="https://github.com/lushkiwi/hello-graph" target="_blank" rel="noopener noreferrer" className="underline-grow">
           hello-graph

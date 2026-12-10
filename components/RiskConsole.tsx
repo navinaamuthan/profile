@@ -155,7 +155,7 @@ export default function RiskConsole() {
 
       <p className="border-t border-paper/15 px-5 py-3 text-micro text-paper/50">
         Simplified from the Act&apos;s own tiers, built on the source material behind{" "}
-        <a href="#work-aief" className="text-mark underline-grow">
+        <a href="/projects#work-aief" className="text-mark underline-grow">
           AIEF
         </a>
         , my MSc dissertation.
