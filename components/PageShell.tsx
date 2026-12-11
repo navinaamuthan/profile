@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import Colophon from "@/components/Colophon";
+import SocialLinks from "@/components/SocialLinks";
 import { pages } from "@/data/pages";
 import { personal } from "@/data/personal";
 
@@ -15,10 +16,10 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-50 border-b border-ink bg-paper/90 backdrop-blur">
+      <header className="temple-edge no-print sticky top-0 z-50 border-b border-ink/60 bg-paper/95">
         <div className="mx-auto flex h-14 max-w-page items-center gap-5 px-5 md:px-8">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Home">
-            <span className="flex h-8 w-8 items-center justify-center border border-ink bg-mark font-display text-[15px] font-bold transition-transform group-hover:-rotate-6">
+            <span className="seal h-9 w-9 font-display text-[16px] font-semibold transition-transform group-hover:-rotate-12">
               N
             </span>
             <span className="hidden text-small font-semibold md:inline">Home</span>
@@ -40,7 +41,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
                   {on && (
                     <motion.span
                       layoutId="page-tab"
-                      className="absolute inset-x-1 -bottom-[11px] h-[3px] bg-ink"
+                      className="absolute inset-x-1 -bottom-[11px] h-[3px] bg-maroon"
                       transition={{ type: "spring", stiffness: 500, damping: 40 }}
                     />
                   )}
@@ -49,13 +50,22 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-palette"))}
+            className="hidden shrink-0 items-center gap-2 border border-ink/25 px-2.5 py-1 text-small text-slate transition-colors hover:border-ink hover:text-ink lg:inline-flex"
+            aria-label="Search everything"
+          >
+            Search <kbd className="kbd !h-[18px] !min-w-[18px] !text-[10px]">&#8984;K</kbd>
+          </button>
+          <span className="hidden shrink-0 xl:block"><SocialLinks size="sm" /></span>
           <a href={personal.resumeUrl} className="btn btn-solid hidden shrink-0 !px-3.5 !py-2 text-small sm:inline-flex">
             CV
           </a>
         </div>
       </header>
 
-      <main>{children}</main>
+      <main id="main">{children}</main>
 
       {(prev || next) && (
         <nav aria-label="Next page" className="no-print border-t border-ink">

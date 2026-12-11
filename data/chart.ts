@@ -1,9 +1,9 @@
 /** Lane colours for the career chart and anywhere else work is grouped. */
 export const laneColour: Record<string, string> = {
-  product: "#FFE24A",
-  enterprise: "#0A0A0A",
-  consulting: "#9DB6D3",
-  research: "#8FD8C6",
+  product: "#E2A43A",
+  enterprise: "#26190F",
+  consulting: "#8EA3B5",
+  research: "#8FB59E",
 };
 
 export const laneLabel: Record<string, string> = {

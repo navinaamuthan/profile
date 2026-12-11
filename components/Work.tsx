@@ -138,7 +138,7 @@ export default function Work() {
                       aria-selected={v === active}
                       onClick={() => setView(v)}
                       className="relative pb-2.5 text-small font-semibold transition-colors"
-                      style={{ color: v === active ? "var(--mark)" : "rgba(250,250,248,0.55)" }}
+                      style={{ color: v === active ? "var(--mark)" : "rgba(243,234,214,0.55)" }}
                     >
                       {labels[v]}
                       {v === active && (

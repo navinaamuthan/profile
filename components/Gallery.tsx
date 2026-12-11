@@ -10,10 +10,10 @@ import { useRouter } from "next/navigation";
 
 const tags = ["All", "Hackathons", "Awards", "Consulting", "Events"] as const;
 const tint: Record<Shot["tag"], string> = {
-  Hackathons: "#FFE24A",
-  Awards: "#8FD8C6",
-  Consulting: "#9DB6D3",
-  Events: "#F0EFEA",
+  Hackathons: "#E2A43A",
+  Awards: "#8FB59E",
+  Consulting: "#8EA3B5",
+  Events: "#EADDC0",
 };
 const ease = [0.16, 1, 0.3, 1] as const;
 

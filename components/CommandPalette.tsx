@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { personal } from "@/data/personal";
-import { projects } from "@/data/projects";
-import { projectId } from "@/lib/slug";
+import { cases, shelfOf } from "@/data/cases";
 import { pages } from "@/data/pages";
 import { useRouter } from "next/navigation";
 
@@ -35,12 +34,12 @@ export default function CommandPalette() {
       run: () => go(p.href),
     }));
 
-    const work: Action[] = projects.map((p) => ({
-      id: `work-${p.name}`,
-      label: p.name,
-      group: "Open work",
-      hint: p.tag,
-      run: () => go(`/projects#${projectId(p.name)}`),
+    const work: Action[] = cases.map((c) => ({
+      id: c.id,
+      label: c.title,
+      group: "Open a case",
+      hint: shelfOf(c.shelf).name,
+      run: () => go(`/projects#${c.id}`),
     }));
 
     const doAction: Action[] = [
@@ -115,8 +114,17 @@ export default function CommandPalette() {
       }
       if (e.key === "Escape") setOpen(false);
     };
+    const onOpen = () => {
+      setOpen(true);
+      setQuery("");
+      setCursor(0);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("open-palette", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("open-palette", onOpen);
+    };
   }, []);
 
   useEffect(() => {

@@ -66,8 +66,8 @@ export default function CareerChart({
         {/* year grid */}
         {Array.from({ length: 7 }, (_, i) => X0 + i).map((yr) => (
           <g key={yr}>
-            <line x1={x(yr)} y1={TOP - 10} x2={x(yr)} y2={height - 44} stroke="#E4E3DD" strokeWidth="1" />
-            <text x={x(yr)} y={TOP - 16} fontSize="11" fill="#5E646D" fontFamily="IBM Plex Mono, monospace">
+            <line x1={x(yr)} y1={TOP - 10} x2={x(yr)} y2={height - 44} stroke="#D5C29C" strokeWidth="1" />
+            <text x={x(yr)} y={TOP - 16} fontSize="11" fill="#6A5643" fontFamily="IBM Plex Mono, monospace">
               {yr}
             </text>
           </g>
@@ -81,14 +81,14 @@ export default function CareerChart({
               y={TOP - 6}
               width={x(sd.span[1]) - x(sd.span[0])}
               height={rows.length * (ROW + GAP) - GAP + 12}
-              fill="#000"
+              fill="#26190F"
               opacity="0.035"
             />
             <text
               x={x(sd.span[0]) + 8}
               y={height - 48 - (i === 0 ? 0 : 16)}
               fontSize="11"
-              fill="#5E646D"
+              fill="#6A5643"
               fontFamily="IBM Plex Mono, monospace"
             >
               {sd.label}
@@ -121,7 +121,7 @@ export default function CareerChart({
                 width={bw}
                 height={ROW}
                 fill={fill}
-                stroke="#0A0A0A"
+                stroke="#26190F"
                 strokeWidth={on ? 2.5 : 1}
                 
               />
@@ -131,7 +131,7 @@ export default function CareerChart({
                   y={by + ROW / 2 + 4}
                   fontSize="12.5"
                   fontWeight="600"
-                  fill={e.lane === "enterprise" ? "#FAFAF8" : "#0A0A0A"}
+                  fill={e.lane === "enterprise" ? "#F3EAD6" : "#26190F"}
                   className="pointer-events-none"
                 >
                   {e.company}
@@ -142,7 +142,7 @@ export default function CareerChart({
                   y={by + ROW / 2 + 4}
                   fontSize="12.5"
                   fontWeight="600"
-                  fill="#0A0A0A"
+                  fill="#26190F"
                   className="pointer-events-none"
                 >
                   {e.company}
@@ -152,7 +152,7 @@ export default function CareerChart({
           );
         })}
 
-        <line x1={LEFT} y1={height - 40} x2={PLOT} y2={height - 40} stroke="#0A0A0A" strokeWidth="1" />
+        <line x1={LEFT} y1={height - 40} x2={PLOT} y2={height - 40} stroke="#26190F" strokeWidth="1" />
       </svg>
 
       <figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">

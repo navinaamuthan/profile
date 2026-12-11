@@ -16,7 +16,7 @@ export function bloom(el: HTMLElement, href: string, push: (h: string) => void, 
     top: `${r.top}px`,
     width: `${r.width}px`,
     height: `${r.height}px`,
-    background: !bg || bg === "rgba(0, 0, 0, 0)" ? "#FAFAF8" : bg,
+    background: !bg || bg === "rgba(0, 0, 0, 0)" ? "#F3EAD6" : bg,
     zIndex: "120",
     pointerEvents: "none",
   });

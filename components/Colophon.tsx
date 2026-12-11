@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import LocalTime from "@/components/LocalTime";
+import SocialLinks from "@/components/SocialLinks";
 import { personal } from "@/data/personal";
 
 function CopyField({ label, value, href }: { label: string; value: string; href: string }) {
@@ -16,7 +17,7 @@ function CopyField({ label, value, href }: { label: string; value: string; href:
     }
   };
   return (
-    <div className="row flex items-center justify-between gap-6 py-4" style={{ borderColor: "rgba(250,250,248,0.18)" }}>
+    <div className="row flex items-center justify-between gap-6 py-4" style={{ borderColor: "rgba(243,234,214,0.18)" }}>
       <div className="min-w-0">
         <p className="text-micro text-paper/50">{label}</p>
         <a href={href} className="block truncate text-lead font-medium text-paper underline-grow">
@@ -62,23 +63,18 @@ export default function Colophon() {
             <CopyField label="Phone" value={personal.phone} href={`tel:${personal.phone.replace(/\s/g, "")}`} />
             <div
               className="row flex items-center justify-between gap-6 py-4"
-              style={{ borderColor: "rgba(250,250,248,0.18)" }}
+              style={{ borderColor: "rgba(243,234,214,0.18)" }}
             >
               <div>
                 <p className="text-micro text-paper/50">Elsewhere</p>
-                <p className="mt-0.5 flex gap-6 text-lead font-medium">
-                  <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="underline-grow">
-                    LinkedIn
-                  </a>
-                  <a href={personal.github} target="_blank" rel="noopener noreferrer" className="underline-grow">
-                    GitHub
-                  </a>
-                </p>
+                <div className="mt-2">
+                  <SocialLinks dark />
+                </div>
               </div>
             </div>
             <div
               className="row flex items-center justify-between gap-6 py-4"
-              style={{ borderColor: "rgba(250,250,248,0.18)" }}
+              style={{ borderColor: "rgba(243,234,214,0.18)" }}
             >
               <div>
                 <p className="text-micro text-paper/50">Dublin time</p>
@@ -93,8 +89,8 @@ export default function Colophon() {
 
         <div className="mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-paper/15 pt-6">
           <p className="max-w-[58ch] text-small text-paper/45">
-            Built by hand in Next.js and TypeScript, typeset in Bricolage Grotesque and IBM Plex, and
-            animated with GSAP. The risk console classifies against Regulation 2024/1689.
+            Built by hand in Next.js and TypeScript, typeset in Fraunces, EB Garamond and IBM Plex Mono,
+            set like a working casebook. The risk console classifies against Regulation 2024/1689.
           </p>
           <p className="ident !text-paper/45">
             {new Date().getFullYear()} Navina Ganapathy Amuthan

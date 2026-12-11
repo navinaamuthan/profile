@@ -2,25 +2,33 @@
 
 Next.js 14 (App Router), TypeScript, Tailwind, Motion and GSAP. Statically rendered.
 
-## Design system: "Marked Up"
+## Design system: "The Casebook"
 
-The site is built as an auditor's marked-up document: every claim carries its receipt,
-and the one signal colour is a highlighter mark. Yellow is never decoration. It means
-exactly three things: this is the claim (hero), this is selected (console, palette),
-this was won outright (the record). Nothing else may be yellow.
+An old firm's ledger kept by a scholar: iron-gall ink on parchment, leather-bound dark
+panels, brass fittings, a turmeric highlighter for the one claim, and maroon for seals.
+South Indian notes are used sparingly: a pulli kolam drawn in code (`components/Ornaments.tsx`),
+a stepped temple-border edge under the sticky header, and the kolam on the casebook cover
+and footer.
 
 Tokens live in `tailwind.config.ts` and the top of `app/globals.css`.
 
-- Paper `#FAFAF8`, sheet `#FFFFFF`, ink `#000000`, slate `#5B6168`, stone `#E4E3DD`,
-  mark `#FFE24A`, panel `#101010`
-- Bricolage Grotesque (display), IBM Plex Sans (text), IBM Plex Mono (identifiers only:
-  article numbers, dates, record ids, never decoration). All self-hosted via @fontsource,
-  so a build never reaches out to Google Fonts.
+- Paper `#F3EAD6`, sheet `#FBF6EA`, ink `#26190F`, slate `#6A5643`, stone `#D5C29C`,
+  mark (turmeric) `#E2A43A`, panel (leather) `#2A1B13`, maroon `#7A2230`, brass `#B08A4E`,
+  verdigris `#3F6B5E`
+- Fraunces (display), EB Garamond (text), IBM Plex Mono (identifiers and code),
+  IM Fell English SC (small-caps labels only). All self-hosted via @fontsource.
 
-House rules, kept deliberately, because breaking them is what makes a page look generated:
-no ALL-CAPS eyebrow labels, no meta strings joined with middle dots, no arrows appended to
-button text, no section numbering (nothing on the page is a sequence), no single word in a
-headline tinted a different colour, and no identical rounded cards in a three-column grid.
+## The casebook (`/projects`)
+
+`components/casebook/` renders every project as a case in an antique book: a leather cover
+that opens, two-page spreads that turn in 3D (arrow keys, swipe, buttons, contents links,
+shelf ribbons), shelves and search, a recruiter shortlist kept in localStorage that drafts an
+email, a terminal drawer per case, and a plain ledger view for a quick scan. On small screens
+it becomes a single turning page. `prefers-reduced-motion` swaps pages without animation.
+Deep links such as `/projects#work-aief` open the book at that case.
+
+Cases live in `data/cases.ts`. The richest entries reuse `data/projects.ts`; the rest were
+filed from public GitHub repositories. Add a case by adding an object there.
 
 ## Page order
 
@@ -47,7 +55,8 @@ All content lives in `/data`. Components never need touching for content changes
 
 - `data/personal.ts` - name, contact, intro paragraphs, work authorisation
 - `data/experience.ts` - one entry per role (company / role / period / summary)
-- `data/projects.ts` - projects; `flagship`/`featured` control which get the full write-up
+- `data/cases.ts` - the casebook: every project, its shelf, stamp and links
+- `data/projects.ts` - long-form write-ups that the casebook and home page reuse
 - `data/writing.ts` - articles (add new objects for new posts)
 - `data/awards.ts` - recognition list
 - `data/skills.ts` - skill categories; skills with a `projects` array link to project cards

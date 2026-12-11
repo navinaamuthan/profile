@@ -3,22 +3,31 @@
 @tailwind utilities;
 
 /* =====================================================================
-   "Marked Up"
-   Ink on paper. One signal colour, used only as a highlighter mark.
-   Type: Bricolage Grotesque (display) / IBM Plex Sans (text) /
-   IBM Plex Mono (identifiers only: article numbers, dates, IDs).
+   "The Casebook"
+   Iron-gall ink on parchment. Leather for the dark panels, brass for
+   fittings, turmeric for the one highlighter mark, maroon for seals.
+   South Indian notes (kolam dots, a temple-border edge) are used
+   sparingly: the header edge, the footer and the casebook endpapers.
+   Type: Fraunces (display) / EB Garamond (text) / IBM Plex Mono
+   (identifiers and code) / IM Fell English SC (case labels only).
    ===================================================================== */
 
 :root {
-  --paper: #fafaf8;
-  --sheet: #ffffff;
-  --ink: #000000;
-  --slate: #5b6168;
-  --stone: #e4e3dd;
-  --mark: #ffe24a;
-  --panel: #101010;
+  --paper: #f3ead6;
+  --sheet: #fbf6ea;
+  --ink: #26190f;
+  --slate: #6a5643;
+  --stone: #d5c29c;
+  --mark: #e2a43a;
+  --panel: #2a1b13;
+  --maroon: #7a2230;
+  --brass: #b08a4e;
+  --verdigris: #3f6b5e;
+  --leather: #4a2a1c;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --rule: 1px solid var(--stone);
+  /* fine paper grain, generated, so it costs one tiny inline SVG */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 html {
@@ -28,8 +37,21 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-feature-settings: "ss02", "cv05";
+  font-feature-settings: "kern", "liga", "onum";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* parchment: grain plus a soft foxed vignette, on a fixed layer so scrolling stays cheap */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 250, 235, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(120, 84, 40, 0.16) 100%);
 }
 
 ::selection {
@@ -38,7 +60,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--maroon);
   outline-offset: 3px;
 }
 
@@ -53,11 +75,15 @@ section[id] {
 h1,
 h2,
 h3 {
-  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 96;
+  letter-spacing: -0.015em;
+  line-height: 1;
   text-wrap: balance;
+}
+.font-display {
+  font-variation-settings: "SOFT" 60, "opsz" 72;
 }
 
 .skip-link {
@@ -82,7 +108,7 @@ h3 {
 .mark-text {
   position: relative;
   display: inline;
-  background-image: linear-gradient(var(--mark), var(--mark));
+  background-image: linear-gradient(rgba(226, 164, 58, 0.55), rgba(226, 164, 58, 0.62));
   background-repeat: no-repeat;
   background-position: 0 86%;
   background-size: 0 0.42em;
@@ -145,14 +171,15 @@ h3 {
   color: var(--paper);
 }
 .btn-solid:hover {
-  background: #2a2a2a;
+  background: var(--maroon);
+  border-color: var(--maroon);
 }
 .btn-line:hover {
   background: var(--ink);
   color: var(--paper);
 }
 .on-panel .btn {
-  border-color: rgba(250, 250, 248, 0.35);
+  border-color: rgba(243, 234, 214, 0.35);
   color: var(--paper);
 }
 .on-panel .btn:hover {
@@ -175,13 +202,18 @@ a.underline-grow:hover {
 
 /* ---------- console ---------- */
 
+.console,
+.bg-panel {
+  /* leather: a dark hide with a little grain and a worn centre */
+  background-color: var(--panel);
+  background-image: var(--grain), radial-gradient(ellipse at 40% 30%, rgba(122, 70, 40, 0.35), transparent 65%);
+}
 .console {
-  background: var(--panel);
   color: var(--paper);
 }
 .console-grid {
-  background-image: linear-gradient(rgba(250, 250, 248, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(250, 250, 248, 0.055) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(243, 234, 214, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 234, 214, 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 .tier-bar {
@@ -196,7 +228,7 @@ a.underline-grow:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 226, 74, 0.16), transparent);
+  background: linear-gradient(90deg, transparent, rgba(226, 164, 58, 0.18), transparent);
   transform: translateX(-100%);
 }
 .scan.is-scanning::after {
@@ -335,7 +367,7 @@ a.underline-grow:hover {
 .on-panel .tilt-sheen::after {
   background: radial-gradient(
     circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 226, 74, 0.14),
+    rgba(226, 164, 58, 0.16),
     transparent 55%
   );
 }
@@ -366,6 +398,157 @@ a.underline-grow:hover {
   font-weight: 500;
 }
 .on-panel .tile-quiet {
-  border-color: rgba(250, 250, 248, 0.22);
-  color: rgba(250, 250, 248, 0.75);
+  border-color: rgba(243, 234, 214, 0.22);
+  color: rgba(243, 234, 214, 0.78);
+}
+
+
+/* ===================== casebook additions ===================== */
+
+/* a typed label: what a clerk would type on an index card or file tab */
+.fell {
+  font-family: "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.01em;
+}
+
+/* a ledger's double hairline under the header */
+.temple-edge {
+  position: relative;
+}
+.temple-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(38, 25, 15, 0.22);
+}
+
+/* a wax seal stamp */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #a63a44, var(--maroon) 60%, #4f121b);
+  color: #f6dcc0;
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.18), inset 0 0 0 5px rgba(246, 220, 192, 0.25), 0 2px 4px rgba(40, 10, 10, 0.35);
+}
+
+/* a rubber-stamp status: slightly rotated, inked, uneven */
+.stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  padding: 3px 9px 2px;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  transform: rotate(-2.5deg);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+  /* uneven ink: the stamp never prints perfectly */
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* drop cap for the first paragraph of a case */
+.dropcap::first-letter {
+  float: left;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 600;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--ink);
+}
+
+/* page paper inside the book */
+.leaf {
+  background-color: #f7efdc;
+  background-image: var(--grain), linear-gradient(90deg, rgba(110, 74, 36, 0.12), transparent 7%, transparent 93%, rgba(110, 74, 36, 0.1));
+}
+.leaf-left {
+  background-image: var(--grain), linear-gradient(270deg, rgba(80, 50, 20, 0.22), transparent 9%, transparent 96%, rgba(110, 74, 36, 0.1));
+}
+.leaf-right {
+  background-image: var(--grain), linear-gradient(90deg, rgba(80, 50, 20, 0.22), transparent 9%, transparent 96%, rgba(110, 74, 36, 0.1));
+}
+
+/* the leather cover */
+/* book cloth: a fine woven texture, worn at the edges */
+.leather {
+  background-color: #4b2c1e;
+  background-image: var(--grain),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 35% 25%, rgba(140, 86, 52, 0.35), transparent 65%),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+/* foil that has worn a little: flat, no glow */
+.gilt {
+  color: #c7a463;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 225, 170, 0.12);
+}
+
+/* the turning page */
+.turn-scene {
+  perspective: 2400px;
+}
+.turn-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.turn-leaf > .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.turn-leaf > .face.back {
+  transform: rotateY(180deg);
+}
+.turn-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+/* ruled lines, like a ledger */
+.ruled {
+  background-image: linear-gradient(transparent calc(100% - 1px), rgba(122, 34, 48, 0.12) 1px);
+  background-size: 100% 1.6em;
+}
+
+/* a blinking caret for the terminal drawer */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--mark);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-leaf {
+    transition: none;
+  }
 }

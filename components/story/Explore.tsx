@@ -22,7 +22,7 @@ function Row({ href, label, note }: { href: string; label: string; note: string 
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey) return;
         e.preventDefault();
-        if (ref.current) bloom(ref.current, href, router.push, "#000000");
+        if (ref.current) bloom(ref.current, href, router.push, "#26190F");
       }}
       className="group relative grid grid-cols-[1fr_auto] items-baseline gap-6 overflow-hidden border-b border-ink py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_auto]"
     >
@@ -42,7 +42,7 @@ export default function Explore() {
   return (
     <section className="px-6 py-28 md:px-10 lg:py-36">
       <div className="mx-auto max-w-page">
-        <p className="ident">06 Keep exploring</p>
+        <p className="fell text-[1.1rem] text-maroon">Keep exploring</p>
         <div className="mt-8 border-t border-ink">
           {rows.map(([href, label, note]) => (
             <Row key={href} href={href} label={label} note={note} />

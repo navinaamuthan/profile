@@ -36,7 +36,7 @@ export default function GraphChapter() {
     <section ref={root} className="console on-panel px-6 py-28 md:px-10 lg:py-36">
       <div className="mx-auto max-w-page">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="ident !text-paper/50">03 A small toy</p>
+          <p className="fell text-[1.1rem] text-mark/80">A small toy</p>
           <h2 className="mt-4 text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[0.95] text-paper">Leave a mark</h2>
           <p className="mt-5 text-[1.2rem] leading-relaxed text-paper/65">
             Type a word and it fills in like a year of commits on GitHub.

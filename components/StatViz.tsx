@@ -14,13 +14,13 @@ export default function StatViz({ viz, delay = 0 }: { viz: Viz; delay?: number }
   if (viz.kind === "bar") {
     return (
       <svg viewBox="0 0 160 10" className="mt-3 w-full max-w-[13rem]" aria-hidden>
-        <rect x="0" y="3" width="160" height="4" fill="#E4E3DD" />
+        <rect x="0" y="3" width="160" height="4" fill="#D5C29C" />
         <motion.rect
           x="0"
           y="0"
           height="10"
-          fill="#FFE24A"
-          stroke="#0A0A0A"
+          fill="#E2A43A"
+          stroke="#26190F"
           strokeWidth="1"
           initial={{ width: 0 }}
           whileInView={{ width: 160 * Math.min(viz.value, 1) }}
@@ -36,14 +36,14 @@ export default function StatViz({ viz, delay = 0 }: { viz: Viz; delay?: number }
     return (
       <svg viewBox="0 0 160 30" className="mt-3 w-full max-w-[13rem]" aria-hidden>
         <motion.rect
-          x="0" y="1" height="10" fill="#E4E3DD" stroke="#0A0A0A" strokeWidth="1"
+          x="0" y="1" height="10" fill="#D5C29C" stroke="#26190F" strokeWidth="1"
           initial={{ width: 0 }}
           whileInView={{ width: w(viz.from) }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, delay, ease }}
         />
         <motion.rect
-          x="0" y="17" height="10" fill="#FFE24A" stroke="#0A0A0A" strokeWidth="1"
+          x="0" y="17" height="10" fill="#E2A43A" stroke="#26190F" strokeWidth="1"
           initial={{ width: 0 }}
           whileInView={{ width: w(viz.to) }}
           viewport={{ once: true, margin: "-40px" }}
@@ -68,8 +68,8 @@ export default function StatViz({ viz, delay = 0 }: { viz: Viz; delay?: number }
           y={Math.floor(c / cols) * 13}
           width="9"
           height="9"
-          fill={c < viz.filled ? "#FFE24A" : "none"}
-          stroke="#0A0A0A"
+          fill={c < viz.filled ? "#E2A43A" : "none"}
+          stroke="#26190F"
           strokeWidth="1"
           initial={{ opacity: 0, scale: 0.4 }}
           whileInView={{ opacity: 1, scale: 1 }}

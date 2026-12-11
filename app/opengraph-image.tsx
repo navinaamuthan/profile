@@ -20,7 +20,7 @@ export default function OG() {
           color: "#F4F1EA",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#9DB6D3" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#8EA3B5" }}>
           <div style={{ width: 12, height: 12, borderRadius: 999, background: "#2F9E6A" }} />
           Navina Ganapathy Amuthan · AI Product Manager · Dublin
         </div>

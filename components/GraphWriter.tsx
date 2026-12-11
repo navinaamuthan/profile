@@ -8,7 +8,7 @@ const COLS = 53;
 const ROWS = 7;
 const YEAR = 2026;
 const presets = ["NAVINA", "HIRE ME", "hello :)", "AI ♥"];
-const shades = ["#C9A400", "#E8C21F", "#FFE24A"];
+const shades = ["#A9761F", "#C98F2A", "#E2A43A"];
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Same layout rule as hello-graph: glyphs side by side, one blank column between. */
@@ -121,7 +121,7 @@ export default function GraphWriter({ compact = false }: { compact?: boolean }) 
                     title={on ? `${fmt(dateOf(c, r))}: lit` : fmt(dateOf(c, r))}
                     className="aspect-square rounded-[2px] transition-[background-color,transform] duration-300 hover:scale-125"
                     style={{
-                      background: on ? shade : "rgba(250,250,248,0.07)",
+                      background: on ? shade : "rgba(243,234,214,0.07)",
                       transitionDelay: `${c * 11}ms`,
                     }}
                   />

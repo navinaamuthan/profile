@@ -23,7 +23,7 @@ export default function OpenLink({
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey) return;
         e.preventDefault();
-        if (ref.current) bloom(ref.current, href, router.push, dark ? "#FAFAF8" : "#000000");
+        if (ref.current) bloom(ref.current, href, router.push, dark ? "#F3EAD6" : "#26190F");
       }}
       className={`group inline-flex items-center gap-3 border px-5 py-3 text-base font-semibold transition-colors ${
         dark

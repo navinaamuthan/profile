@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { cases, tiers, type Tier } from "@/data/riskConsole";
 
 const tierColour: Record<Tier, string> = {
-  prohibited: "#FF5A3C",
-  high: "#FFE24A",
-  transparency: "#8FD8C6",
-  minimal: "#9AA2AA",
+  prohibited: "#A8322D",
+  high: "#E2A43A",
+  transparency: "#8FB59E",
+  minimal: "#A89A86",
 };
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -141,7 +141,7 @@ export default function RiskConsole() {
                     />
                     <span
                       className="text-small transition-colors duration-300"
-                      style={{ color: on ? "var(--paper)" : "rgba(250,250,248,0.4)" }}
+                      style={{ color: on ? "var(--paper)" : "rgba(243,234,214,0.4)" }}
                     >
                       {tiers[t].name}
                     </span>

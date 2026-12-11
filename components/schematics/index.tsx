@@ -5,10 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-const INK = "#0A0A0A";
-const MARK = "#FFE24A";
-const MIST = "#9DB6D3";
-const MINT = "#8FD8C6";
+const INK = "#26190F";
+const MARK = "#E2A43A";
+const MIST = "#8EA3B5";
+const MINT = "#8FB59E";
 
 function Box({
   x, y, w, h, label, sub, fill = "none", small = false,
@@ -23,7 +23,7 @@ function Box({
         {label}
       </text>
       {sub ? (
-        <text x={x + w / 2} y={y + h / 2 + 12} textAnchor="middle" fontSize="9.5" fill="#5E646D">{sub}</text>
+        <text x={x + w / 2} y={y + h / 2 + 12} textAnchor="middle" fontSize="9.5" fill="#6A5643">{sub}</text>
       ) : null}
     </g>
   );
@@ -76,8 +76,8 @@ function AIEF() {
       <Arrow d="M456 62 C 478 62, 478 102, 492 106" />
       <Arrow d="M456 170 C 478 170, 478 132, 492 128" />
       <Box x={496} y={92} w={42} h={48} label="✓" fill={MINT} />
-      <text x={517} y={158} textAnchor="middle" fontSize="9.5" fill="#5E646D">traceable</text>
-      <text x={517} y={169} textAnchor="middle" fontSize="9.5" fill="#5E646D">finding</text>
+      <text x={517} y={158} textAnchor="middle" fontSize="9.5" fill="#6A5643">traceable</text>
+      <text x={517} y={169} textAnchor="middle" fontSize="9.5" fill="#6A5643">finding</text>
     </Frame>
   );
 }
@@ -99,9 +99,9 @@ function AuditAI() {
         <Arrow key={l} d={`M${101 + i * 107} 90 H ${99 + (i + 1) * 107}`} />
       ))}
       <Arrow d="M520 120 C 520 176, 520 192, 60 192 C 48 192, 48 176, 48 122" dashed />
-      <text x="286" y="186" textAnchor="middle" fontSize="10" fill="#5E646D">rerun on every data refresh</text>
-      <text x="6" y="46" fontSize="9.5" fill="#5E646D">input</text>
-      <text x="474" y="46" fontSize="9.5" fill="#5E646D">output</text>
+      <text x="286" y="186" textAnchor="middle" fontSize="10" fill="#6A5643">rerun on every data refresh</text>
+      <text x="6" y="46" fontSize="9.5" fill="#6A5643">input</text>
+      <text x="474" y="46" fontSize="9.5" fill="#6A5643">output</text>
     </Frame>
   );
 }
@@ -113,8 +113,8 @@ function Ignitrix() {
       <Box x={16} y={140} w={132} h={54} label="Nash" sub="attacks the answer" fill={MARK} />
       <Arrow d="M82 86 V 136" />
       <Arrow d="M148 160 C 190 160, 190 68, 150 60" dashed />
-      <text x="206" y="124" textAnchor="middle" fontSize="9.5" fill="#5E646D">challenge</text>
-      <text x="206" y="135" textAnchor="middle" fontSize="9.5" fill="#5E646D">cycles</text>
+      <text x="206" y="124" textAnchor="middle" fontSize="9.5" fill="#6A5643">challenge</text>
+      <text x="206" y="135" textAnchor="middle" fontSize="9.5" fill="#6A5643">cycles</text>
       <Arrow d="M152 50 H 258" />
       <Arrow d="M152 172 H 258" />
       <Box x={262} y={82} w={136} h={58} label="Collaboration" sub="reconciles both" />
@@ -147,14 +147,14 @@ function Eireval() {
             y={64 + row * 24}
             width={19}
             height={19}
-            fill={good ? MINT : "#FF5A3C"}
+            fill={good ? MINT : "#A8322D"}
             stroke={INK}
             strokeWidth="1"
           />
         );
       })}
-      <text x={340} y={150} fontSize="9.5" fill="#5E646D">green: grounded answer</text>
-      <text x={340} y={163} fontSize="9.5" fill="#5E646D">red: hallucination caught</text>
+      <text x={340} y={150} fontSize="9.5" fill="#6A5643">green: grounded answer</text>
+      <text x={340} y={163} fontSize="9.5" fill="#6A5643">red: hallucination caught</text>
     </Frame>
   );
 }

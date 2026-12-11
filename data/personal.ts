@@ -29,4 +29,5 @@ export const personal = {
     },
   ],
   resumeUrl: "/resume.pdf",
+  interests: ["Writing fiction and essays", "Certified yoga instructor", "Public speaking", "Crossword puzzles"],
 };

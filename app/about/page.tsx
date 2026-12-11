@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Craft from "@/components/Craft";
 import RoleFit from "@/components/RoleFit";
+import OffTheClock from "@/components/story/OffTheClock";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,6 +14,7 @@ export default function Page() {
     <PageShell>
       <Craft />
       <RoleFit />
+      <OffTheClock />
     </PageShell>
   );
 }

@@ -12,12 +12,12 @@ import { projectId } from "@/lib/slug";
 import { useRouter } from "next/navigation";
 
 const tint: Record<string, string> = {
-  product: "#FFE24A",
-  languages: "#9DB6D3",
-  data: "#8FD8C6",
-  ai: "#FFE24A",
-  engineering: "#9DB6D3",
-  governance: "#8FD8C6",
+  product: "#E2A43A",
+  languages: "#8EA3B5",
+  data: "#8FB59E",
+  ai: "#E2A43A",
+  engineering: "#8EA3B5",
+  governance: "#8FB59E",
 };
 
 const norm = (v: string) => v.toLowerCase().replace(/[^a-z]/g, "");

@@ -38,21 +38,21 @@ export default function HomeNav({ fixed = true }: { fixed?: boolean }) {
   return (
     <header
       className={`${fixed ? "fixed" : "absolute"} inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ${
-        solid ? "border-b border-stone bg-paper/90 backdrop-blur" : "border-b border-transparent"
+        solid ? "temple-edge border-b border-stone bg-paper/95" : "border-b border-transparent"
       } ${hidden ? "-translate-y-full" : ""}`}
     >
       <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-6 px-6 md:px-10">
         <div className="flex items-center gap-4">
-          <Link href="/" className="font-display text-[1.05rem] font-bold tracking-tight">
+          <Link href="/" className="font-display text-[1.15rem] font-semibold tracking-tight">
             Navina Ganapathy Amuthan
           </Link>
-          <span className="hidden items-center gap-3 text-slate sm:flex">
+          <span className="flex items-center gap-3.5 text-ink/75">
             {[
               [personal.linkedin, "LinkedIn", LI],
               [personal.github, "GitHub", GH],
             ].map(([href, label, d]) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="transition-colors hover:text-ink">
-                <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
+                <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="currentColor" aria-hidden>
                   <path d={d} />
                 </svg>
               </a>
@@ -65,7 +65,18 @@ export default function HomeNav({ fixed = true }: { fixed?: boolean }) {
               {label}
             </Link>
           ))}
-          <a href={personal.resumeUrl} className="text-small font-semibold underline-grow">
+          <Link href="/projects" className="hidden text-small font-semibold text-maroon underline-grow md:block lg:hidden">
+            Casebook
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-palette"))}
+            className="hidden items-center gap-2 border border-ink/25 px-2.5 py-1 text-small text-slate transition-colors hover:border-ink hover:text-ink md:inline-flex"
+            aria-label="Search everything"
+          >
+            Search <kbd className="kbd !h-[18px] !min-w-[18px] !text-[10px]">&#8984;K</kbd>
+          </button>
+          <a href={personal.resumeUrl} className="btn btn-solid !px-3.5 !py-1.5 text-small">
             CV
           </a>
         </nav>

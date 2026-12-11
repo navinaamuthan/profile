@@ -1,7 +1,7 @@
 import SectionHead from "@/components/SectionHead";
 import { principles, journey } from "@/data/principles";
 
-const tints = ["#FFE24A", "#8FD8C6", "#9DB6D3", "#FFE24A", "#8FD8C6", "#9DB6D3"];
+const tints = ["#E2A43A", "#8FB59E", "#8EA3B5", "#E2A43A", "#8FB59E", "#8EA3B5"];
 
 export default function Craft() {
   return (
